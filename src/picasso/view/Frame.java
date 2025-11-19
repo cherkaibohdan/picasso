@@ -1,8 +1,8 @@
 package picasso.view;
 
 import java.awt.BorderLayout;
+import javax.swing.*;
 import java.awt.Dimension;
-import javax.swing.JFrame;
 
 import picasso.model.Pixmap;
 import picasso.util.ThreadedCommand;
@@ -16,6 +16,10 @@ import picasso.view.commands.*;
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
+	
+	// Instance variable for user input
+	private JTextField expressionInput;
+	
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
@@ -25,13 +29,27 @@ public class Frame extends JFrame {
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
+		
+		// Handling user input
+		expressionInput = new JTextField(50); // text box is 50 columns wide
+		expressionInput.addActionListener(e -> {
+			// Trigger evaluation when pressing Enter
+			new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput.getText())).execute(canvas.getPixmap());
+			canvas.refresh();
+		});
+		
 		commands.add("Open", new Reader());
-		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator()));
+		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput.getText())));
 		commands.add("Save", new Writer());
+		
+		// Create a panel to hold the text field and buttons
+		JPanel commandPanel = new JPanel(new BorderLayout());
+		commandPanel.add(expressionInput, BorderLayout.NORTH);
+		commandPanel.add(commands, BorderLayout.SOUTH);
 
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
-		getContentPane().add(commands, BorderLayout.NORTH);
+		getContentPane().add(commandPanel, BorderLayout.NORTH);
 		pack();
 	}
 }
