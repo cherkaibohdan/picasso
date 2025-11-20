@@ -32,14 +32,17 @@ public class Frame extends JFrame {
 		
 		// Handling user input
 		expressionInput = new JTextField(50); // text box is 50 columns wide
+		//Creates a ThreadedCommand Object for Evaluate and Enter.
+		ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
+		
 		expressionInput.addActionListener(e -> {
 			// Trigger evaluation when pressing Enter
-			new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput.getText())).execute(canvas.getPixmap());
+			expressionAction.execute(canvas.getPixmap());
 			canvas.refresh();
 		});
 		
 		commands.add("Open", new Reader());
-		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput.getText())));
+		commands.add("Evaluate", expressionAction);
 		commands.add("Save", new Writer());
 		
 		// Create a panel to hold the text field and buttons
