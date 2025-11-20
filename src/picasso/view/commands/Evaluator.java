@@ -68,7 +68,7 @@ public class Evaluator implements Command<Pixmap> {
 		//String test = "x + y";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		return expTreeGen.makeExpression(test);
+		return expTreeGen.makeExpression(expression);
 
 		// return new Multiply( new X(), new Y() );
 	}
