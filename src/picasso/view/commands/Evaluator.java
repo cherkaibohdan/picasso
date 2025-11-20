@@ -17,6 +17,17 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	
+	// Instance variable
+	private String expression;
+	
+	/**
+	 * Constructor that takes a String as parameter
+	 * @param expression input expression
+	 */
+	public Evaluator(String expression) {
+		this.expression = expression;
+	}
 
 	/**
 	 * Evaluate an expression for each point in the image.
