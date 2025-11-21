@@ -7,6 +7,6 @@ package picasso.parser.tokens.functions;
  */
 public class CosToken extends FunctionToken {
     public CosToken() {
-        super("cos"); 
+        super("Cosine Function Token"); 
     }
 }
