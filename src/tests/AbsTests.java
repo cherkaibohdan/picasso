@@ -18,6 +18,9 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
+import picasso.parser.language.expressions.Floor;
+import picasso.parser.language.expressions.Sin;
+import picasso.parser.language.expressions.Addition;
 import picasso.parser.tokens.functions.AbsToken;
 
 
@@ -45,8 +48,11 @@ public class AbsTests {
 		ExpressionTreeNode e = parser.makeExpression("abs(x)");
 		assertEquals(new Abs(new X()), e);
 
-//		e = parser.makeExpression("abs(y+x)");
-//		assertEquals(new Abs(new Addition(new Y(), new X())), e);
+		e = parser.makeExpression("abs(y+x)");
+		assertEquals(new Abs(new Addition(new Y(), new X())), e);
+		
+		e = parser.makeExpression("abs(floor(sin(x+y)))");
+		assertEquals(new Abs(new Floor(new Sin(new Addition(new X(), new Y())))), e);
 	}
 	@Test
 	public void testAbsEvaluation() {
@@ -99,12 +105,17 @@ public class AbsTests {
 		ExpressionTreeNode abs = new Abs(new Y());
 		ExpressionTreeNode absSame = new Abs(new Y());
 		ExpressionTreeNode absDifferent = new Abs(new X());
+		ExpressionTreeNode addition = new Addition(new X(), new Y());
+		ExpressionTreeNode sine = new Sin(new X());
 
 		assertEquals(abs, abs);
 		assertEquals(absSame, abs);
 
 		assertNotEquals(abs, absDifferent);
 		assertNotEquals(absDifferent, absSame);
+		
+		assertNotEquals(abs, addition);
+		assertNotEquals(abs, sine);
 
 		// should have some more tests, e.g., that another unary function doesn't equal
 		// Abs
