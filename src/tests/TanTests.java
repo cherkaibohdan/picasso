@@ -11,7 +11,6 @@ import java.util.List;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.Tan;
 import picasso.parser.language.expressions.Cos;
 import picasso.parser.language.expressions.Abs;
@@ -23,7 +22,7 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.SinToken;
+import picasso.parser.tokens.functions.TanToken;
 
 /**
  * Tan Tests
@@ -57,8 +56,8 @@ import picasso.parser.tokens.functions.SinToken;
 		
 		//test the ints; remember that y's value doesn't matter
 		for (int i = -1; i <= 1; i++) {
-			assertEquals(new RGBColor(i, i, i), myTree.evaluate(i, -i));
-			assertEquals(new RGBColor(i, i, i), myTree.evaluate(i,  i));
+			assertEquals(new RGBColor(Math.tan(i), Math.tan(i), Math.tan(i)), myTree.evaluate(i, -i));
+			assertEquals(new RGBColor(Math.tan(i), Math.tan(i), Math.tan(i)), myTree.evaluate(i,  i));
 		}
 		
 		double[] tests = {-1, -.5, 0, .5, 1, Math.PI / 2, Math.PI}; //put in special tan 
@@ -102,8 +101,8 @@ import picasso.parser.tokens.functions.SinToken;
 		
 		assertEquals(tan, tan);
 		assertEquals(tanSame, tan);
-		assertNotEquals(tan, sinDifferent);
-		assertNotEquals(tanSame, sinDifferent);
+		assertNotEquals(tan, tanDifferent);
+		assertNotEquals(tanSame, tanDifferent);
 		assertNotEquals(tan, cos);
 		assertNotEquals(tan, abs);
 		
