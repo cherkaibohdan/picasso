@@ -12,9 +12,10 @@ import picasso.parser.language.ExpressionTreeNode;
 public class Addition extends BinaryOperator {
 
 	/**
-	 * Create an absolute value expression tree that takes as a parameter the given expression
+	 * Create an addition expression tree that takes as parameters two expressions
 	 * 
-	 * @param param the expression to abs
+	 * @param param1 the first (left) expression to addition
+	 * @param param2 the second (left) expression to addition
 	 */
 	public Addition(ExpressionTreeNode param1, ExpressionTreeNode param2) {
 		super(param1, param2);
@@ -26,7 +27,7 @@ public class Addition extends BinaryOperator {
 	 * 
 	 * As a reference used ReferenceForExpressionEvaluations, but updated logic
 	 * 
-	 * @return the color from evaluating the addition of the expression's parameters
+	 * @return the color from evaluating the addition of the expressions parameters
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
