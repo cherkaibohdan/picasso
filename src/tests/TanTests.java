@@ -13,6 +13,7 @@ import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Tan;
 import picasso.parser.language.expressions.Cos;
+import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.Abs;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.RGBColor;
@@ -22,6 +23,7 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
+import picasso.parser.tokens.functions.SinToken;
 import picasso.parser.tokens.functions.TanToken;
 
 /**
@@ -54,13 +56,7 @@ import picasso.parser.tokens.functions.TanToken;
 		assertEquals(new RGBColor(Math.tan(-1), Math.tan(-1), Math.tan(-1)), myTree.evaluate(-1, 0)); //test negative input
 		assertEquals(new RGBColor(Math.tan(0.5), Math.tan(0.5), Math.tan(0.5)), myTree.evaluate(0.5, 0)); //testing decimal input
 		
-		//test the ints; remember that y's value doesn't matter
-		for (int i = -1; i <= 1; i++) {
-			assertEquals(new RGBColor(Math.tan(i), Math.tan(i), Math.tan(i)), myTree.evaluate(i, -i));
-			assertEquals(new RGBColor(Math.tan(i), Math.tan(i), Math.tan(i)), myTree.evaluate(i,  i));
-		}
-		
-		double[] tests = {-1, -.5, 0, .5, 1, Math.PI / 2, Math.PI}; //put in special tan 
+		double[] tests = {-1, -.5, 0, .5, 1, Math.PI / 2, Math.PI, Math.PI/4, -Math.PI/2, -Math.PI, -Math.PI/4}; //put in special tan 
 
 		for (double testVal : tests) {
 			double tanOfTestVal = Math.tan(testVal);
@@ -98,6 +94,8 @@ import picasso.parser.tokens.functions.TanToken;
 		ExpressionTreeNode tanDifferent = new Tan(new X());
 		ExpressionTreeNode cos = new Cos(new Y());
 		ExpressionTreeNode abs = new Abs(new Y());
+		ExpressionTreeNode sin = new Sin(new Y());
+		ExpressionTreeNode floor = new Floor(new Y());
 		
 		assertEquals(tan, tan);
 		assertEquals(tanSame, tan);
@@ -105,7 +103,8 @@ import picasso.parser.tokens.functions.TanToken;
 		assertNotEquals(tanSame, tanDifferent);
 		assertNotEquals(tan, cos);
 		assertNotEquals(tan, abs);
-		
+		assertNotEquals(tan, sin);
+		assertNotEquals(tan, floor);
 	}
 	
 	@Test
