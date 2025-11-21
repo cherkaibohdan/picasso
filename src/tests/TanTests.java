@@ -17,6 +17,7 @@ import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.Abs;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.RGBColor;
+import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
