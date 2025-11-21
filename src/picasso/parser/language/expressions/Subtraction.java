@@ -6,16 +6,18 @@ import picasso.parser.language.ExpressionTreeNode;
  * Represents addition in the Picasso language. Went off of rihard's code 
  * 
  * @author Philip Kwan
- * 
+ * @author Rihards Paradnieks
  * 
  */
 public class Subtraction extends BinaryOperator {
 
 	/**
-	 * Create an absolute value expression tree that takes as a parameter the given expression
+	 * Create a subtraction expression tree that takes as parameters two expressions
 	 * 
-	 * @param param the expression to abs
+	 * @param param1 the first (left) expression to subtraction
+	 * @param param2 the second (left) expression to subtraction
 	 */
+	
 	public Subtraction(ExpressionTreeNode param1, ExpressionTreeNode param2) {
 		super(param1, param2);
 	}
