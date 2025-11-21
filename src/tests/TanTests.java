@@ -11,7 +11,6 @@ import java.util.List;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.Tan;
 import picasso.parser.language.expressions.Cos;
 import picasso.parser.language.expressions.Floor;
