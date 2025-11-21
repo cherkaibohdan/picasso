@@ -44,7 +44,7 @@ class CosTests {
         assertEquals(new RGBColor(1,1, 1), myTree.evaluate(0, 0)); //cos(0) = 1
         assertEquals(new RGBColor(-1, -1,-1), myTree.evaluate(Math.PI, 0));//cos(pi)=-1
         assertEquals(new RGBColor(Math.cos(-1), Math.cos(-1), Math.cos(-1)), myTree.evaluate(-1, 0)); //test negative input
-        assertEquals(new RGBColor(Math.cos(0.5), Math.cos(0.5), Math.cos(0.5)), myTree.evaluate(0.5, 0)); //tesing decimal input via 0.5
+        assertEquals(new RGBColor(Math.cos(0.5), Math.cos(0.5), Math.cos(0.5)), myTree.evaluate(0.5, 0)); //testing decimal input via 0.5
     }
 
     /**
