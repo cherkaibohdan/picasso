@@ -7,6 +7,6 @@ package picasso.parser.tokens.functions;
  */
 public class TanToken extends FunctionToken {
 	public TanToken() {
-		super("tan");
+		super("Tan Function Token");
 	}
 }

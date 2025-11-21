@@ -8,7 +8,7 @@ package picasso.parser.tokens.functions;
 public class SinToken extends FunctionToken {
 
 	public SinToken() {
-		super("sin");
+		super("Sine Function Token");
 		
 	}
 

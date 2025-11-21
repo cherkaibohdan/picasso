@@ -3,6 +3,8 @@ package picasso.view.commands;
 import java.awt.Color;
 import java.awt.Dimension;
 
+import javax.swing.JTextField;
+
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
@@ -20,13 +22,14 @@ public class Evaluator implements Command<Pixmap> {
 	
 	// Instance variable
 	private String expression;
+	private JTextField expressionInput;
 	
 	/**
 	 * Constructor that takes a String as parameter
 	 * @param expression input expression
 	 */
-	public Evaluator(String expression) {
-		this.expression = expression;
+	public Evaluator(JTextField expressionInput) {
+		this.expressionInput = expressionInput;
 	}
 
 	/**
@@ -64,10 +67,13 @@ public class Evaluator implements Command<Pixmap> {
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
 
-		String test = "floor(y)";
+		//String test = "floor(y)";
 		//String test = "x + y";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
+		//Execute now uses expression when evaluating
+		expression = expressionInput.getText();
+		System.out.println(expression);
 		return expTreeGen.makeExpression(expression);
 
 		// return new Multiply( new X(), new Y() );
