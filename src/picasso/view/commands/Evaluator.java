@@ -2,6 +2,9 @@ package picasso.view.commands;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
 
 import javax.swing.JTextField;
 
@@ -78,5 +81,10 @@ public class Evaluator implements Command<Pixmap> {
 
 		// return new Multiply( new X(), new Y() );
 	}
+	
+	/**
+	 * map for holding key/value pairs of name/evaluations of the assigned expressions
+	 */
+	private static Map <String, Object> AssignmentEvaluations = new HashMap<String, Object>();
 
 }
