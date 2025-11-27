@@ -16,5 +16,6 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 		//ExpressionTreeNode left = token.pop() assignment identifier 
 		//
 	}
-
+		//write the code for adding the key/value, name of the assignment identifier/value to the map.
+		//
 }
