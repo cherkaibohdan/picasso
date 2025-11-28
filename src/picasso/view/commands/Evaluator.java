@@ -82,9 +82,9 @@ public class Evaluator implements Command<Pixmap> {
 		// return new Multiply( new X(), new Y() );
 	}
 	
-	/**
-	 * map for holding key/value pairs of name/evaluations of the assigned expressions
-	 */
-	private static Map <String, Object> AssignmentEvaluations = new HashMap<String, Object>();
-	//decide what the access modifier is going to be. will i have setters, getters?
+//	/**
+//	 * map for holding key/value pairs of name/evaluations of the assigned expressions
+//	 */
+//	private static Map <String, Object> AssignmentEvaluations = new HashMap<String, Object>();
+//	//decide what the access modifier is going to be. will i have setters, getters?
 }
