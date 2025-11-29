@@ -17,7 +17,10 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 
 	/**
 	 * 
-	 * @param param
+	 * Binary operator constructor
+	 * 
+	 * @param expr1 - first (left) expression
+	 * @param expr2 - second (right) expression
 	 */
 	public BinaryOperator(ExpressionTreeNode expr1, ExpressionTreeNode expr2) {
 		this.expr1 = expr1;
