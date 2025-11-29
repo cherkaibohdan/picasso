@@ -5,35 +5,35 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents a binary operator that takes two expressions. 
  * 
- * UnaryFunction used as a reference - only updated logic to take 2 parameters.
+ * UnaryFunction used as a reference - only updated logic to take 2 parameters (expressions).
  * 
  * @author Rihards Paradnieks
  *
  */
 public abstract class BinaryOperator extends ExpressionTreeNode {
 
-	ExpressionTreeNode param1;
-	ExpressionTreeNode param2;
+	ExpressionTreeNode expr1;
+	ExpressionTreeNode expr2;
 
 	/**
 	 * 
 	 * @param param
 	 */
-	public BinaryOperator(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		this.param1 = param1;
-		this.param2 = param2;
+	public BinaryOperator(ExpressionTreeNode expr1, ExpressionTreeNode expr2) {
+		this.expr1 = expr1;
+		this.expr2 = expr2;
 	}
 
 	/**
 	 * Returns the string representation of the binary operator in the format "<ClassName>:
-	 * <parameter1, parameter2>"
+	 * <expression1, expression2>"
 	 * 
 	 * @see java.lang.Object#toString()
 	 */
 	@Override
 	public String toString() {
 		String classname = this.getClass().getName();
-		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + param1 + ", " + param2 + ")";
+		return classname.substring(classname.lastIndexOf(".") + 1) + "(" + expr1 + ", " + expr2 + ")";
 	}
 
 	@Override
@@ -55,11 +55,11 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 
 		BinaryOperator bo = (BinaryOperator) o;
 
-		// check if their parameters are equal
-		if (!this.param1.equals(bo.param1)) {
+		// check if their expressions are equal
+		if (!this.expr1.equals(bo.expr1)) {
 			return false;
 		}
-		if (!this.param2.equals(bo.param2)) {
+		if (!this.expr2.equals(bo.expr2)) {
 			return false;
 		}
 		

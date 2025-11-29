@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents addition in the Picasso language. Went off of rihard's code 
+ * Represents subtraction in the Picasso language. Went off of rihard's code 
  * 
  * @author Philip Kwan
  * @author Rihards Paradnieks
@@ -14,12 +14,12 @@ public class Subtraction extends BinaryOperator {
 	/**
 	 * Create a subtraction expression tree that takes as parameters two expressions
 	 * 
-	 * @param param1 the first (left) expression to subtraction
-	 * @param param2 the second (left) expression to subtraction
+	 * @param expr1 the first (left) expression to subtraction
+	 * @param expr2 the second (right) expression to subtraction
 	 */
 	
-	public Subtraction(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		super(param1, param2);
+	public Subtraction(ExpressionTreeNode expr1, ExpressionTreeNode expr2) {
+		super(expr1, expr2);
 	}
 
 	/**
@@ -32,8 +32,8 @@ public class Subtraction extends BinaryOperator {
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		RGBColor left = param1.evaluate(x, y);
-		RGBColor right = param2.evaluate(x, y);
+		RGBColor left = expr1.evaluate(x, y);
+		RGBColor right = expr2.evaluate(x, y);
 		
 		double red = left.getRed() - right.getRed(); 
 		double green = left.getGreen() - right.getGreen();

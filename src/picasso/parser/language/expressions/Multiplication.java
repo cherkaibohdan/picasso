@@ -13,17 +13,17 @@ public class Multiplication extends BinaryOperator {
 	/**
 	 * Create a multiplication expression tree that takes as parameters two expressions
 	 * 
-	 * @param param1 the first (left) expression to multiply
-	 * @param param2 the second (left) expression to multiply
+	 * @param expr1 the first (left) expression to multiply
+	 * @param expr2 the second (right) expression to multiply
 	 */
 	
-	public Multiplication(ExpressionTreeNode param1, ExpressionTreeNode param2) {
-		super(param1, param2);
+	public Multiplication(ExpressionTreeNode expr1, ExpressionTreeNode expr2) {
+		super(expr1, expr2);
 	}
 
 	/**
 	 * Evaluates this expression at the given x,y point by evaluating the multiplcation of
-	 * the function's parameters.
+	 * the function's expressions.
 	 * 
 	 * As a reference used ReferenceForExpressionEvaluations, but updated logic
 	 * 
@@ -31,8 +31,8 @@ public class Multiplication extends BinaryOperator {
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		RGBColor left = param1.evaluate(x, y);
-		RGBColor right = param2.evaluate(x, y);
+		RGBColor left = expr1.evaluate(x, y);
+		RGBColor right = expr2.evaluate(x, y);
 		
 		double red = left.getRed() * right.getRed(); 
 		double green = left.getGreen() * right.getGreen();
