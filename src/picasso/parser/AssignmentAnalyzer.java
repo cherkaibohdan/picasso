@@ -9,13 +9,19 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); //Remove the assignment token
-		//generate an expression tree for the right side (the actual mathematical expression)
-		ExpressionTreeNode right = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
-		//take care of the left side (the identifier token that will be saved in the memory)
-		//ExpressionTreeNode left = token.pop() assignment identifier 
-		//
+		//pops the equality sign
+		tokens.pop();
+		//gets the expression on the right side of the equals
+		ExpressionTreeNode expr = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+		//gets the variable name
+		String variableName = tokens.pop().getName();
+		IdentifierAnalyzer.idToExpression.put(variableName, expr);
+		
+		
+		
+		//TO-DO: what if the user passes in sin = 2
+		//what about 2 = a 
+		//it doesn't actually need to return anything since we don't paint the assignment, but this method requires a return 
+		return expr;
 	}
-		//write the code for adding the key/value, name of the assignment identifier/value to the map.
-		//
 }
