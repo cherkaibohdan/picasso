@@ -15,18 +15,6 @@ public class Variable extends ExpressionTreeNode {
 	public Variable(String name) {
 		this.name = name;
 	}
-
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	@Override
 	public RGBColor evaluate(double x, double y) {
@@ -51,22 +39,6 @@ public class Variable extends ExpressionTreeNode {
 		//-doesn't do any "evaluation", it simply delegates it
 		return expr.evaluate(x, y);
 	}
-
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-	
-	
-	
 	
 	public String getName() {
 		return name;
