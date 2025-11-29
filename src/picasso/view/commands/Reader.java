@@ -1,6 +1,10 @@
 package picasso.view.commands;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+
 import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 import picasso.model.Pixmap;
 import picasso.util.FileCommand;
@@ -9,6 +13,7 @@ import picasso.util.FileCommand;
  * Open the chosen image file and display in the Pixmap target.
  * 
  * @author Robert C Duvall
+ * @author Leon Hoang
  */
 public class Reader extends FileCommand<Pixmap> {
 
@@ -24,8 +29,40 @@ public class Reader extends FileCommand<Pixmap> {
 	 */
 	public void execute(Pixmap target) {
 		String fileName = getFileName();
-		if (fileName != null) {
-			target.read(fileName);
+		
+		// If user cancels, fileName will be null - no error thrown
+		if (fileName == null) {
+			
 		}
+		
+		try {
+			// Read expression from file
+			BufferedReader reader = new BufferedReader(new FileReader(fileName));
+			String expression = reader.readLine(); // Read first line as expression
+			reader.close();
+			
+			// Check empty files or null expression
+			if (expression == null || expression.trim().isEmpty()) {
+				throw new Exception("File is empty or contains no expression");
+			}
+				
+			// Use Evaluator to generate image from expression
+			Evaluator evaluator = new Evaluator(expression);
+			evaluator.execute(target);
+			
+		} catch (Exception e) {
+			// ONLY show error dialog to user for actual file/expression errors.
+			// Not raising error when user cancels opening a file
+			if (fileName != null && !fileName.trim().isEmpty()) {
+				JOptionPane.showMessageDialog(null, 
+						"Error reading expression from file:\n" + e.getMessage(),
+						"Error",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
+		
+		//if (fileName != null) {
+		//	target.read(fileName);
+		//}
 	}
 }
