@@ -91,5 +91,4 @@ public class Evaluator implements Command<Pixmap> {
 
 		// return new Multiply( new X(), new Y() );
 	}
-
 }

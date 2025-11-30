@@ -36,6 +36,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.COMMA] = new CommaToken();
 		tokenList[CharConstants.PLUS] = new PlusToken();
 		tokenList[CharConstants.MINUS] = new MinusToken();
+		tokenList[CharConstants.EQUAL] = new AssignmentToken(); 
 		tokenList[CharConstants.STAR] = new StarToken();
 
 
