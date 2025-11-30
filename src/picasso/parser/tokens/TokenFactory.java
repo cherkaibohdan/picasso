@@ -45,6 +45,11 @@ public class TokenFactory {
 			case '[':
 				// parse a color token if it starts with a [
 				return parseColorToken(tokenizer);
+			
+			case '"':
+				// parse an image token if it starts with a "
+				return new ImageToken(tokenizer.sval);
+				
 			default:
 				Token ct = CharTokenFactory.getToken(result);
 
