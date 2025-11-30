@@ -15,6 +15,8 @@ import picasso.util.Command;
  * 
  * @author Robert C Duvall
  * @author Sara Sprenkle
+ * @author Leon Hoang
+ * @author Simon Lopez-Trujillo
  */
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
@@ -26,6 +28,14 @@ public class Evaluator implements Command<Pixmap> {
 	
 	/**
 	 * Constructor that takes a String as parameter
+	 * @param expression input expression
+	 */
+	public Evaluator(String expression) {
+		this.expression = expression;
+	}
+	
+	/**
+	 * Constructor that takes a JTextField as parameter
 	 * @param expression input expression
 	 */
 	public Evaluator(JTextField expressionInput) {
@@ -72,7 +82,10 @@ public class Evaluator implements Command<Pixmap> {
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		//Execute now uses expression when evaluating
-		expression = expressionInput.getText();
+		if (expressionInput != null) {
+			expression = expressionInput.getText();
+		}
+		
 		System.out.println(expression);
 		return expTreeGen.makeExpression(expression);
 

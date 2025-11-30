@@ -37,6 +37,8 @@ public class CharTokenFactory {
 		tokenList[CharConstants.PLUS] = new PlusToken();
 		tokenList[CharConstants.MINUS] = new MinusToken();
 		tokenList[CharConstants.EQUAL] = new AssignmentToken(); 
+		tokenList[CharConstants.STAR] = new StarToken();
+
 
 		// TODO: What other tokens should be in here?
 		// TODO: Need to create the associated Token classes too.
