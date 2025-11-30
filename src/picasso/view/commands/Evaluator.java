@@ -2,9 +2,6 @@ package picasso.view.commands;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
 
 import javax.swing.JTextField;
 
