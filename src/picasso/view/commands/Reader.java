@@ -32,37 +32,55 @@ public class Reader extends FileCommand<Pixmap> {
 		
 		// If user cancels, fileName will be null - no error thrown
 		if (fileName == null) {
+			// User cancels opening a file - no errors raised
+			return;
 			
-		}
+		} else {
+			// Check file extension to determine type 
+			if (isImageFile(fileName)) {
+				target.read(fileName);
+			} else {
 		
-		try {
-			// Read expression from file
-			BufferedReader reader = new BufferedReader(new FileReader(fileName));
-			String expression = reader.readLine(); // Read first line as expression
-			reader.close();
-			
-			// Check empty files or null expression
-			if (expression == null || expression.trim().isEmpty()) {
-				throw new Exception("File is empty or contains no expression");
-			}
-				
-			// Use Evaluator to generate image from expression
-			Evaluator evaluator = new Evaluator(expression);
-			evaluator.execute(target);
-			
-		} catch (Exception e) {
-			// ONLY show error dialog to user for actual file/expression errors.
-			// Not raising error when user cancels opening a file
-			if (fileName != null && !fileName.trim().isEmpty()) {
-				JOptionPane.showMessageDialog(null, 
-						"Error reading expression from file:\n" + e.getMessage(),
-						"Error",
-						JOptionPane.ERROR_MESSAGE);
+				try {
+					// Read expression from file
+					BufferedReader reader = new BufferedReader(new FileReader(fileName));
+					String expression = reader.readLine(); // Read first line as expression
+					reader.close();
+					
+					// Check empty files or null expression
+					if (expression == null || expression.trim().isEmpty()) {
+						throw new Exception("File is empty or contains no expression");
+					}
+						
+					// Use Evaluator to generate image from expression
+					Evaluator evaluator = new Evaluator(expression);
+					evaluator.execute(target);
+					
+				} catch (Exception e) {
+					// ONLY show error dialog to user for actual file/expression errors.
+					// Not raising error when user cancels opening a file
+					if (fileName != null && !fileName.trim().isEmpty()) {
+						JOptionPane.showMessageDialog(null, 
+								"Error reading expression from file:\n" + e.getMessage(),
+								"Error",
+								JOptionPane.ERROR_MESSAGE);
+					}
+				}
 			}
 		}
 		
 		//if (fileName != null) {
 		//	target.read(fileName);
 		//}
+	}
+	
+	/**
+	 * Checks if file is an image based on extension
+	 */
+	private boolean isImageFile(String fileName) {
+		String lower = fileName.toLowerCase();
+		return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || 
+		       lower.endsWith(".png") || lower.endsWith(".gif") || 
+		       lower.endsWith(".bmp");
 	}
 }
