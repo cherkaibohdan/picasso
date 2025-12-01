@@ -10,7 +10,6 @@ import picasso.parser.tokens.Token;
  * Handles parsing the plus or "addition function". Copied from PlusAnalyzer
  * 
  * @author Robert C. Duvall
- * @author Sara Sprenkle
  * @author Philip Kwan
  * 
  */
