@@ -87,6 +87,9 @@ public class Reader extends FileCommand<Pixmap> {
 	
 	/**
 	 * Checks if file is an image based on extension
+	 * 
+	 * @param fileName the file name
+	 * @return true if it's an image file, false otherwise
 	 */
 	private boolean isImageFile(String fileName) {
 		String lower = fileName.toLowerCase();
