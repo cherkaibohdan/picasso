@@ -44,7 +44,18 @@ public class Reader extends FileCommand<Pixmap> {
 				try {
 					// Read expression from file
 					BufferedReader reader = new BufferedReader(new FileReader(fileName));
-					String expression = reader.readLine(); // Read first line as expression
+					String expression = null;
+					String line;
+					
+					// Read lines until we find a non-comment, non-empty line
+					while ((line = reader.readLine()) != null) {
+						line = line.trim();
+						// Skip empty lines and comment lines
+						if (!line.isEmpty() && !line.startsWith("//")) {
+							expression = line;
+							break;
+						}
+					}
 					reader.close();
 					
 					// Check empty files or null expression
