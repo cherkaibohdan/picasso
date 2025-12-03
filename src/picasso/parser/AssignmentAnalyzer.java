@@ -14,11 +14,33 @@ import picasso.parser.tokens.Token;
 public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
+		for (Token t : tokens) {
+			System.out.println(t);
+		}
+
+
+		
 		//pops the equality sign
 		tokens.pop();
 		//gets the expression on the right side of the equals
 		ExpressionTreeNode expr = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+		//check if the right side is an expression and not a null
+		if (expr == null) {
+			throw new ParseException("expected expression");
+		}
+		
+		
+
+		
+		//check if the stack is empty to make sure the identifier has been passed
+		if (tokens.size() == 0) {
+			throw new ParseException("expected Variable Name");
+		}
+		
 		//pops the variableToken and checks if it's an Identifier
+		//check if there is something to pop
+
+		//check is the variable is null
 		Token variable = tokens.pop();
 		//checks if the assignment follows the proper format
 		if (variable instanceof IdentifierToken) {
@@ -31,11 +53,29 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 				throw new IllegalArgumentException("x and y cannot be used in assignments");
 			}
 			//adds the key/value to the Map
-			IdentifierAnalyzer.idToExpression.put(variableName, expr);
+			//use a setter instead. don't put directly
+			IdentifierAnalyzer.setMapExpressionTreeNode(variableName, expr);
 			//it doesn't actually need to return anything since we don't paint the assignment, but this method requires a return 
 			return expr;
 		} else {
-			throw new IllegalArgumentException("assignment must follow this format: variable = expression");
+			//rename the argument. probably parse exception
+			throw new IllegalArgumentException("assignments must follow this format: variable = expression");
 		}
 	}
 }
+
+//1) the left side should be variable. Check if it's null or expression
+//2) the right side should be expression. Check if it's null or String
+//3) can't be x or y
+//4) check if expr is null 
+
+
+
+
+
+
+
+
+
+
+
