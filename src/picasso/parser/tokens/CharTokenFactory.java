@@ -40,6 +40,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.STAR] = new StarToken();
 		tokenList[CharConstants.CARET] = new CaretToken();
 		tokenList[CharConstants.BANG] = new InvertToken();
+		tokenList[CharConstants.MOD] = new ModToken();
 
 
 
