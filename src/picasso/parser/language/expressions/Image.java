@@ -193,4 +193,49 @@ public class Image extends ExpressionTreeNode {
 		
 		return new RGBColor(this.getColor(xPixel, yPixel));
 	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if (o == this) {
+			return true;
+		}
+		
+		// instance of Image
+		if (!(o instanceof Image)) {
+			return false;
+		}
+
+		// Make sure the objects are the same type
+
+		if (o.getClass() != this.getClass()) {
+			return false;
+		}
+
+		Image bo = (Image) o;
+
+		// check if all parameters are equal
+		if (!this.getName().equals(bo.getName())) {
+			return false;
+		}
+		if (!this.getSize().equals(bo.getSize())) {
+			return false;
+		}
+		int width = this.getSize().width;
+		int height = this.getSize().height;
+		for (int imageY = 0; imageY < height; imageY++) {
+			for (int imageX = 0; imageX < width; imageX++) {
+				if (!this.getColor(imageX, imageY).equals(bo.getColor(imageX, imageY))) {
+					return false;
+				}
+			}
+		}
+		
+		return true;
+	}
+	
+	@Override
+	public String toString() {
+		String classname = this.getClass().getName();
+		return classname.substring(classname.lastIndexOf(".") + 1) + "(\"" + this.getName() + "\")";
+	}
 }
