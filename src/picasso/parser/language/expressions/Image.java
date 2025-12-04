@@ -5,6 +5,7 @@ import java.awt.image.*;
 import java.io.*;
 import javax.imageio.*;
 
+import picasso.parser.ParseException;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
@@ -127,9 +128,9 @@ public class Image extends ExpressionTreeNode {
 			myImage = ImageIO.read(new File(myFileName));
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (IOException e) {
-			System.err.println("Couldn't read the image \"" + fileName + "\" - displaying default");
 			createImage(DEFAULT_SIZE.width, DEFAULT_SIZE.height, DEFAULT_COLOR);
 			e.printStackTrace();
+			throw new ParseException("Couldn't read the image \"" + fileName + "\" - displaying default");
 		}
 	}
 
