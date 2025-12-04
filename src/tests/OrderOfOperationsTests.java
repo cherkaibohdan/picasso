@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.tokens.ColorToken;
 import picasso.parser.tokens.IdentifierToken;
-import picasso.parser.tokens.NumberToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.functions.ExpToken;
 import picasso.parser.tokens.functions.FloorToken;

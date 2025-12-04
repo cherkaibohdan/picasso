@@ -3,8 +3,8 @@ package tests;
 import java.io.InputStreamReader;
 import java.util.Scanner;
 
-import picasso.parser.ParseException;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.ParseException;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
