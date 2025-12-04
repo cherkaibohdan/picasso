@@ -81,7 +81,7 @@ public abstract class ImageFunction extends ExpressionTreeNode {
 			return false;
 		}
 		
-		if (!this.fileName.equals(bo.fileName)) {
+		if (!this.image.equals(bo.image)) {
 			return false;
 		}
 		

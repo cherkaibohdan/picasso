@@ -1,13 +1,12 @@
 package tests;
 
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import picasso.parser.ParseException;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.ParseException;
 
 /**
  * Tests of incorrect parsing of strings by the ExpressionTreeGenerator
@@ -79,5 +78,22 @@ public class ErrorParsedEvaluatedTests {
 			parser.makeExpression("floor(x");
 		});
 	}
+	
+	@Test
+	public void errorFirstArgNotImageForImageClip() {
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("imageClip(x, x+x, y)");
+		});
+	}
+	
+//	@Test
+//	public void errorFirstArgVariableButNoImageForImageClip() {
+//		// TODO - Bohdan needs to implement setting to the map
+//		IdentifierAnalyzer.setMapExpressionTreeNode("a", new X());
+//		
+//		assertThrows(ParseException.class, () -> {
+//			parser.makeExpression("imageClip(a, x+x, y)");
+//		});
+//	}
 
 }

@@ -1,0 +1,3 @@
+// Horizon by Rihards Paradnieks
+
+x^[1,-1,1]*[-1,-1,-1]^ceil(x*y^sin(x)^[1,-1,-1])

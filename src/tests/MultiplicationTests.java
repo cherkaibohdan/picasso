@@ -1,6 +1,7 @@
 package tests;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.util.List;
 
@@ -9,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
-import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Multiplication;//use mult instead
@@ -20,12 +20,6 @@ import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.operations.StarToken;
-
-import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.RightParenToken;
-
-import picasso.parser.tokens.functions.FloorToken;
-import picasso.parser.tokens.operations.PlusToken;
 
 /**
  * This organization doesn't take advantage of the @BeforeEach set up step, but
