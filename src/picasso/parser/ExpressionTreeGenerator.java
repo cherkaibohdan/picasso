@@ -173,7 +173,7 @@ public class ExpressionTreeGenerator {
 			postfixResult.push(operators.pop());
 		}
 
-		System.out.println("Postfix: " + postfixResult);
+		// System.out.println("Postfix: " + postfixResult); // for debugging
 		return postfixResult;
 
 	}
