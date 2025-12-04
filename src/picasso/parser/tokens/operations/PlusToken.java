@@ -8,7 +8,14 @@ import picasso.parser.tokens.chars.CharToken;
  * 
  */
 public class PlusToken extends CharToken implements OperationInterface {
+	final int PLUS_PRECEDENCE = 1;
+	
 	public PlusToken() {
 		super(CharConstants.PLUS);
+	}
+	
+	@Override
+	public int getPrecedence() {
+		return PLUS_PRECEDENCE;
 	}
 }
