@@ -20,10 +20,7 @@ import picasso.parser.tokens.operations.*;
 public class ExpressionTreeGenerator {
 
 	// TODO: Do these belong here?
-	private static final int CONSTANT = 0;
-	private static final int GROUPING = 1; // parentheses
-	private static final int ADD_OR_SUBTRACT = 2;
-	private static final int MULTIPLY_OR_DIVIDE = 3;
+	private static final int MIN = -1;
 
 	/**
 	 * Converts the given string into expression tree for easier manipulation.
@@ -176,7 +173,7 @@ public class ExpressionTreeGenerator {
 			postfixResult.push(operators.pop());
 		}
 
-		// System.out.println(postfixResult);
+		System.out.println("Postfix: " + postfixResult);
 		return postfixResult;
 
 	}
@@ -189,14 +186,9 @@ public class ExpressionTreeGenerator {
 	 */
 	private int orderOfOperation(Token token) {
 
-		// TODO: Need to finish with other operators.
-
-		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
-		// class that gives the order of operation?
-
-		if (token instanceof PlusToken)
-			return ADD_OR_SUBTRACT;
+		if (token instanceof OperationInterface)
+			return ((OperationInterface) token).getPrecedence();
 		else
-			return CONSTANT;
+			return MIN;
 	}
 }
