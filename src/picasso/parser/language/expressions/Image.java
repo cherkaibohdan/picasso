@@ -5,6 +5,7 @@ import java.awt.image.*;
 import java.io.*;
 import javax.imageio.*;
 
+import picasso.parser.ParseException;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
@@ -127,9 +128,9 @@ public class Image extends ExpressionTreeNode {
 			myImage = ImageIO.read(new File(myFileName));
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (IOException e) {
-			System.err.println("Couldn't read the image \"" + fileName + "\" - displaying default");
 			createImage(DEFAULT_SIZE.width, DEFAULT_SIZE.height, DEFAULT_COLOR);
 			e.printStackTrace();
+			throw new ParseException("Couldn't read the image \"" + fileName + "\" - displaying default");
 		}
 	}
 
@@ -191,5 +192,50 @@ public class Image extends ExpressionTreeNode {
 		
 		
 		return new RGBColor(this.getColor(xPixel, yPixel));
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if (o == this) {
+			return true;
+		}
+		
+		// instance of Image
+		if (!(o instanceof Image)) {
+			return false;
+		}
+
+		// Make sure the objects are the same type
+
+		if (o.getClass() != this.getClass()) {
+			return false;
+		}
+
+		Image bo = (Image) o;
+
+		// check if all parameters are equal
+		if (!this.getName().equals(bo.getName())) {
+			return false;
+		}
+		if (!this.getSize().equals(bo.getSize())) {
+			return false;
+		}
+		int width = this.getSize().width;
+		int height = this.getSize().height;
+		for (int imageY = 0; imageY < height; imageY++) {
+			for (int imageX = 0; imageX < width; imageX++) {
+				if (!this.getColor(imageX, imageY).equals(bo.getColor(imageX, imageY))) {
+					return false;
+				}
+			}
+		}
+		
+		return true;
+	}
+	
+	@Override
+	public String toString() {
+		String classname = this.getClass().getName();
+		return classname.substring(classname.lastIndexOf(".") + 1) + "(\"" + this.getName() + "\")";
 	}
 }

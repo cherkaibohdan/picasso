@@ -53,6 +53,9 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		} else {
 			throw new ParseException("cannot pass an undefined variable in the expression");
 		}
+
+		// Otherwise, unknown identifier and should throw a parseException
+		throw new ParseException("Unknown identifier: \"" + id + "\"");
 	}
 
 }

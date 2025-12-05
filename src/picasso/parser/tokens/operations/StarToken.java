@@ -9,7 +9,14 @@ import picasso.parser.tokens.chars.CharToken;
 
  */
 public class StarToken extends CharToken implements OperationInterface {
+	final int STAR_PRECEDENCE = 2;
+	
 	public StarToken() {
 		super(CharConstants.STAR);
+	}
+	
+	@Override
+	public int getPrecedence() {
+		return STAR_PRECEDENCE;
 	}
 }
