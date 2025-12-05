@@ -6,7 +6,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.ParseException;
+import picasso.parser.language.expressions.X;
 
 /**
  * Tests of incorrect parsing of strings by the ExpressionTreeGenerator
@@ -33,7 +35,7 @@ public class ErrorParsedEvaluatedTests {
 	@Test
 	public void errorUnrecognizedInputTest() {
 		assertThrows(ParseException.class, () -> {
-			parser.makeExpression("a");
+			parser.makeExpression("b");
 		});
 	}
 
@@ -80,20 +82,45 @@ public class ErrorParsedEvaluatedTests {
 	}
 	
 	@Test
-	public void errorFirstArgNotImageForImageClip() {
+	public void errorFirstArgNotImageOrVariableForImageClip() {
 		assertThrows(ParseException.class, () -> {
-			parser.makeExpression("imageClip(x, x+x, y)");
+			parser.makeExpression("imageClip(sin(x), x+x, y)");
+		});
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("imageWrap(sin(x), x+x, y)");
 		});
 	}
 	
-//	@Test
-//	public void errorFirstArgVariableButNoImageForImageClip() {
-//		// TODO - Bohdan needs to implement setting to the map
-//		IdentifierAnalyzer.setMapExpressionTreeNode("a", new X());
-//		
-//		assertThrows(ParseException.class, () -> {
-//			parser.makeExpression("imageClip(a, x+x, y)");
-//		});
-//	}
+	@Test
+	public void errorFirstArgVariableButNoImageForImageClip() {
+		IdentifierAnalyzer.setMapExpressionTreeNode("p", new X());
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("imageClip(p, x+x, y)");
+		});
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("imageWrap(p, x+x, y)");
+		});
+	}
 
+	@Test
+	public void errorAssignmentStartsWithNonIdentifier() {
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("1 = sin(x)");
+		});
+		
+	}
+	
+	@Test
+	public void errorAssignedNullExpression() {
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("c = ");
+		});
+		
+	}
+	
 }
