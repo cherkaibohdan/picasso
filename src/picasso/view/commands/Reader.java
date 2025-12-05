@@ -29,62 +29,60 @@ public class Reader extends FileCommand<Pixmap> {
 	 */
 	public void execute(Pixmap target) {
 		String fileName = getFileName();
-		
+
 		// If user cancels, fileName will be null - no error thrown
 		if (fileName == null) {
 			// User cancels opening a file - no errors raised
 			return;
-			
+
 		} else {
-			// Check file extension to determine type 
+			// Check file extension to determine type
 			if (isImageFile(fileName)) {
 				target.read(fileName);
 			} else {
-		
+
 				try {
 					// Read expression from file
 					BufferedReader reader = new BufferedReader(new FileReader(fileName));
-					String expression = null;
 					String line;
-					
+					boolean foundExpression = false;
+
 					// Read lines until we find a non-comment, non-empty line
 					while ((line = reader.readLine()) != null) {
 						line = line.trim();
 						// Skip empty lines and comment lines
 						if (!line.isEmpty() && !line.startsWith("//")) {
-							expression = line;
-							break;
+							//expression = line;
+							//break;
+							Evaluator evaluator = new Evaluator(line);
+							evaluator.execute(target);
+							foundExpression = true;
 						}
 					}
 					reader.close();
-					
+
 					// Check empty files or null expression
-					if (expression == null || expression.trim().isEmpty()) {
+					//if (expression == null || expression.trim().isEmpty()) {
+					if (!foundExpression) {
 						throw new Exception("File is empty or contains no expression");
 					}
-						
+
 					// Use Evaluator to generate image from expression
-					Evaluator evaluator = new Evaluator(expression);
-					evaluator.execute(target);
-					
+					//Evaluator evaluator = new Evaluator(expression);
+					//evaluator.execute(target);
+
 				} catch (Exception e) {
 					// ONLY show error dialog to user for actual file/expression errors.
 					// Not raising error when user cancels opening a file
 					if (fileName != null && !fileName.trim().isEmpty()) {
-						JOptionPane.showMessageDialog(null, 
-								"Error reading expression from file:\n" + e.getMessage(),
-								"Error",
-								JOptionPane.ERROR_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Error reading expression from file:\n" + e.getMessage(),
+								"Error", JOptionPane.ERROR_MESSAGE);
 					}
 				}
 			}
 		}
-		
-		//if (fileName != null) {
-		//	target.read(fileName);
-		//}
 	}
-	
+
 	/**
 	 * Checks if file is an image based on extension
 	 * 
@@ -93,8 +91,7 @@ public class Reader extends FileCommand<Pixmap> {
 	 */
 	private boolean isImageFile(String fileName) {
 		String lower = fileName.toLowerCase();
-		return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || 
-		       lower.endsWith(".png") || lower.endsWith(".gif") || 
-		       lower.endsWith(".bmp");
+		return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".gif")
+				|| lower.endsWith(".bmp");
 	}
 }
