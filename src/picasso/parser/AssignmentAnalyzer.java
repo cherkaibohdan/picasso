@@ -14,9 +14,9 @@ import picasso.parser.tokens.Token;
 public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		for (Token t : tokens) {
-			System.out.println(t);
-		}
+//		for (Token t : tokens) {
+//			System.out.println(t);
+//		}
 
 
 		
@@ -50,7 +50,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			String variableName = variableToken.getName();
 			//check if the variable is x or y
 			if (variableName.equals("x") || variableName.equals("y")) {
-				throw new IllegalArgumentException("x and y cannot be used in assignments");
+				throw new ParseException("x and y cannot be used in assignments");
 			}
 			//adds the key/value to the Map
 			//use a setter instead. don't put directly
@@ -59,7 +59,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			return expr;
 		} else {
 			//rename the argument. probably parse exception
-			throw new IllegalArgumentException("assignments must follow this format: variable = expression");
+			throw new ParseException("Assignments must follow this format: variable = expression. Used " + variable + " as variable.");
 		}
 	}
 }

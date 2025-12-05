@@ -39,7 +39,7 @@ public class ImageClipAnalyzer implements SemanticAnalyzerInterface {
 		else if (t instanceof IdentifierToken) {
 			IdentifierToken identifierToken = (IdentifierToken) t;
 			String id = identifierToken.getName();
-			ExpressionTreeNode mapped = IdentifierAnalyzer.idToExpression.get(id);
+			ExpressionTreeNode mapped = IdentifierAnalyzer.getMapExpressionTreeNode(id);
 			
 			if (!(mapped instanceof Image)) {
 				throw new ParseException("\"" + id + "\" is not assigned an image." );
@@ -49,7 +49,7 @@ public class ImageClipAnalyzer implements SemanticAnalyzerInterface {
 			
 			fileName = image.getName();
 			
-			// System.out.println(fileName); // for debugging
+			System.out.println(fileName);
 			
 		}
 		

@@ -47,13 +47,11 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		IdentifierToken t = (IdentifierToken) tokens.pop();
 		String id = t.getName();
-		ExpressionTreeNode mapped = idToExpression.get(id);
+		ExpressionTreeNode mapped = getMapExpressionTreeNode(id);
 		if (mapped != null) {
 			return mapped;
-		} else {
-			throw new ParseException("cannot pass an undefined variable in the expression");
 		}
-
+		
 		// Otherwise, unknown identifier and should throw a parseException
 		throw new ParseException("Unknown identifier: \"" + id + "\"");
 	}
