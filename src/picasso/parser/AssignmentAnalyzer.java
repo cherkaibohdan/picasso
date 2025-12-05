@@ -50,7 +50,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			String variableName = variableToken.getName();
 			//check if the variable is x or y
 			if (variableName.equals("x") || variableName.equals("y")) {
-				throw new ParseException("x and y cannot be used in assignments");
+				throw new ParseException("x and y cannot be used as assignment names");
 			}
 			//adds the key/value to the Map
 			//use a setter instead. don't put directly
