@@ -5,6 +5,8 @@ import javax.swing.*;
 import java.awt.Dimension;
 
 import picasso.model.Pixmap;
+import picasso.parser.IdentifierAnalyzer;
+import picasso.parser.language.ExpressionTreeNode;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -20,13 +22,26 @@ public class Frame extends JFrame {
 	// Instance variable for user input
 	private JTextField expressionInput;
 	
+	
+	
+	
+	
+	//
+	//expressionsLibraryDropdown
+	private JComboBox assignmentsLibraryDropdown;
+	
+	
+	
+	
+	
+	
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
 		// create GUI components
 		Canvas canvas = new Canvas(this);
 		canvas.setSize(size);
-
+	
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
 		
@@ -44,6 +59,46 @@ public class Frame extends JFrame {
 		commands.add("Open", new Reader());
 		commands.add("Evaluate", expressionAction);
 		commands.add("Save", new Writer());
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+		//
+		//creating the dropDown
+		assignmentsLibraryDropdown = new JComboBox(); 
+		commands.add(assignmentsLibraryDropdown);
+		//
+		//populating the dropDown 
+		assignmentsLibraryDropdown.addItem("a = 1");
+		assignmentsLibraryDropdown.addItem("a = x");
+		
+		//
+		//linking the assignments map to the dropDown
+		ExpressionTreeNode anAssignment = IdentifierAnalyzer.getMapExpressionTreeNode("a");
+		assignmentsLibraryDropdown.addItem(anAssignment);
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		// Create a panel to hold the text field and buttons
 		JPanel commandPanel = new JPanel(new BorderLayout());

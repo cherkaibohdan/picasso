@@ -43,6 +43,18 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("y", new Y());
 	}
 	
+	
+	
+	//
+	//gets the entire map
+	
+	
+	
+	
+	
+	
+	
+	
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		IdentifierToken t = (IdentifierToken) tokens.pop();

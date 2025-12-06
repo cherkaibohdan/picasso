@@ -47,21 +47,6 @@ public class AssignmentAnalyzerTests {
 		IdentifierAnalyzer.clearTheVariables();
 	}
 
-//	@Test 
-//	public void testSimpleAssignments() {
-//		
-//		assertEquals(new RGBColor(0, 0, 0), //identifier)
-//	}
-//	// a = 0
-//	
-//	
-//	
-//	// a = sin(x)
-//	
-//	//a = -1
-//	
-//	//b = a
-
 	// tests tokenization
 	@Test
 	public void testTokenizationAssignment() {
@@ -107,7 +92,6 @@ public class AssignmentAnalyzerTests {
 	}
 
 	// does the expr get painted?
-
 	@Test
 	public void testMapGetter() {
 		ExpressionTreeNode expected = new Constant(1);
@@ -115,18 +99,6 @@ public class AssignmentAnalyzerTests {
 		ExpressionTreeNode result = IdentifierAnalyzer.getMapExpressionTreeNode("okpa");
 		assertEquals(expected, result);
 	}
-	
-	//TEST: if a = 0, b = a, does it get properly reassigned?
-	
-	//TEST: a = 0, but then they pass in "a"
-	@Test
-	public void testWhenTheyPassInADefinedVariable() {
-		 
-	}
-	
-	
-	//Test ExpressionTreeNode makeExpression
-	
 	
 	//tests a simple case
 	@Test
