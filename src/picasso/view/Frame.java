@@ -3,10 +3,14 @@ package picasso.view;
 import java.awt.BorderLayout;
 import javax.swing.*;
 import java.awt.Dimension;
+import java.util.Map;
 
 import picasso.model.Pixmap;
 import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Constant;
+import picasso.parser.language.expressions.Sin;
+import picasso.parser.language.expressions.X;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -76,16 +80,24 @@ public class Frame extends JFrame {
 		//
 		//populating the dropDown 
 		assignmentsLibraryDropdown.addItem("a = 1");
-		assignmentsLibraryDropdown.addItem("a = x");
+		assignmentsLibraryDropdown.addItem("b = x");
+		
 		
 		//
+		//clears the map before working with it (just for this test) 
+		IdentifierAnalyzer.clearTheVariables();
+		//
+		//adds an assignment to the map before testing dropDown
+		IdentifierAnalyzer.setMapExpressionTreeNode("z", new Sin(new X()));
+		//
 		//linking the assignments map to the dropDown
-		ExpressionTreeNode anAssignment = IdentifierAnalyzer.getMapExpressionTreeNode("a");
+		ExpressionTreeNode anAssignment = IdentifierAnalyzer.getMapExpressionTreeNode("z");
 		assignmentsLibraryDropdown.addItem(anAssignment);
 		
 		
-		
-		
+		//
+		//gets the copy of a Map
+		Map<String, ExpressionTreeNode> MapOfAssignments = IdentifierAnalyzer.getTheMapCopy();
 		
 		
 		

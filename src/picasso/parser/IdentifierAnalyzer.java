@@ -43,10 +43,16 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("y", new Y());
 	}
 	
+
+	
 	
 	
 	//
 	//gets the entire map
+	public static Map<String, ExpressionTreeNode> getTheMapCopy(){
+		return Map.copyOf(idToExpression);
+	}
+	
 	
 	
 	
