@@ -8,6 +8,7 @@ import java.util.Map;
 import picasso.model.Pixmap;
 import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Constant;
 import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.X;
@@ -76,29 +77,22 @@ public class Frame extends JFrame {
 		//
 		//creating the dropDown
 		assignmentsLibraryDropdown = new JComboBox(); 
-		commands.add(assignmentsLibraryDropdown);
+		commands.add(assignmentsLibraryDropdown);	
 		//
-		//populating the dropDown 
-		assignmentsLibraryDropdown.addItem("a = 1");
-		assignmentsLibraryDropdown.addItem("b = x");
-		
-		
-		//
-		//clears the map before working with it (just for this test) 
-		IdentifierAnalyzer.clearTheVariables();
+//		//clears the map before working with it (just for this test) 
+//		IdentifierAnalyzer.clearTheVariables();
 		//
 		//adds an assignment to the map before testing dropDown
 		IdentifierAnalyzer.setMapExpressionTreeNode("z", new Sin(new X()));
-		//
-		//linking the assignments map to the dropDown
-		ExpressionTreeNode anAssignment = IdentifierAnalyzer.getMapExpressionTreeNode("z");
-		assignmentsLibraryDropdown.addItem(anAssignment);
-		
-		
+		IdentifierAnalyzer.setMapExpressionTreeNode("o", new Addition(new X(), new Constant(1)));
 		//
 		//gets the copy of a Map
-		Map<String, ExpressionTreeNode> MapOfAssignments = IdentifierAnalyzer.getTheMapCopy();
-		
+		Map<String, ExpressionTreeNode> MapOfAssignments = IdentifierAnalyzer.getTheMapCopyWithoutXandY();
+		//
+		//populating the DropDown library with map entries
+		for (Map.Entry<String, ExpressionTreeNode> entry : MapOfAssignments.entrySet()) {
+			assignmentsLibraryDropdown.addItem(entry);
+		}
 		
 		
 		

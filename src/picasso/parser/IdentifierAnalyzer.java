@@ -48,9 +48,13 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 	
 	
 	//
-	//gets the entire map
-	public static Map<String, ExpressionTreeNode> getTheMapCopy(){
-		return Map.copyOf(idToExpression);
+	//gets the copy of a map except X and Y
+	public static Map<String, ExpressionTreeNode> getTheMapCopyWithoutXandY(){
+		Map<String, ExpressionTreeNode> MapCopy = new HashMap<>(idToExpression);
+		MapCopy.remove("x");
+		MapCopy.remove("y");
+		Map<String, ExpressionTreeNode> MapCopyWithoutXandY = Map.copyOf(MapCopy);
+		return MapCopyWithoutXandY;
 	}
 	
 	
