@@ -3,6 +3,7 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents exponentiation using ^ from the Picasso Library: left ^ right
+ * If exponentiation produces any component either NaN or Inf, we return the component as 0.0
  * 
  * @author Philip Kwan
  */
@@ -26,11 +27,22 @@ public class Exponentiation extends BinaryOperator { //had to change to binary o
 	public RGBColor evaluate(double x, double y) {
 		RGBColor left  = expr1.evaluate(x, y);
 		RGBColor right = expr2.evaluate(x,y);
+	
+		double red = Math.pow(left.getRed(),right.getRed());
+	    double green = Math.pow(left.getGreen(),right.getGreen());
+	    double blue = Math.pow(left.getBlue(),right.getBlue());
+
+		red = catchNaNOrInf(red);
+		green = catchNaNOrInf(green);
+		blue = catchNaNOrInf(blue);
 		
-		double red = Math.pow(left.getRed(), right.getRed()); //returns the power of red in the order x^y or left ^right
-		double green = Math.pow(left.getGreen(), right.getGreen());  //returns the power of green
-		double blue = Math.pow(left.getBlue(), right.getBlue());  //returns the power of blue
 		return new RGBColor(red, green, blue);
 	}
-	
+
+	private double catchNaNOrInf(double component) {
+		if (Double.isNaN(component) || Double.isInfinite(component)) {
+			component = 0.0;
+		}
+		return component;
+	}
 }
