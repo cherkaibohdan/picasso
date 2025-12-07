@@ -18,23 +18,40 @@ import picasso.parser.tokens.Token;
  */
 public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
-	static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
+	private static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
 
 	static {
 		// We always have x and y defined.
 		idToExpression.put("x", new X());
 		idToExpression.put("y", new Y());
 	}
+	
+	public static ExpressionTreeNode getMapExpressionTreeNode(String name) {
+		return idToExpression.get(name);
+	}
+	
+	//prevent excessive access
+	public static void setMapExpressionTreeNode(String name, ExpressionTreeNode expression) {
+		//check that they don't set X or Y
+		idToExpression.put(name, expression);
+	}
 
+	//clears the map
+	public static void clearTheVariables() {
+		idToExpression.clear();
+		idToExpression.put("x", new X());
+		idToExpression.put("y", new Y());
+	}
+	
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		IdentifierToken t = (IdentifierToken) tokens.pop();
 		String id = t.getName();
-		ExpressionTreeNode mapped = idToExpression.get(id);
+		ExpressionTreeNode mapped = getMapExpressionTreeNode(id);
 		if (mapped != null) {
 			return mapped;
 		}
-
+		
 		// Otherwise, unknown identifier and should throw a parseException
 		throw new ParseException("Unknown identifier: \"" + id + "\"");
 	}

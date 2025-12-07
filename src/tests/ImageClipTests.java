@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Addition;
@@ -112,15 +113,14 @@ class ImageClipTests {
 
 	}
 	
-//	@Test
-//	public void testImageClipWithAssignedImage() {
-//		// TODO - after Bohdan implements setting an expression might need changing
-//		IdentifierAnalyzer.setMapExpressionTreeNode("a", new Image("foo.jpg"));
-//		
-//		ExpressionTreeNode e = parser.makeExpression("imageClip(a, x+x, y)");
-//		assertEquals(new ImageClip("foo.jpg", new Addition(new X(), new X()), new Y()), e);
-//		
-//	}
+	@Test
+	public void testImageClipWithAssignedImage() {
+		IdentifierAnalyzer.setMapExpressionTreeNode("a", new Image("foo.jpg"));
+		
+		ExpressionTreeNode e = parser.makeExpression("imageClip(a, x+x, y)");
+		assertEquals(new ImageClip("foo.jpg", new Addition(new X(), new X()), new Y()), e);
+		
+	}
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {

@@ -130,5 +130,8 @@ class ModuloTests {
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
 		assertEquals(new ModToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
+		
+		ExpressionTreeNode expr = parser.makeExpression("x%y");
+		assertEquals(new Modulo(new X(), new Y()), expr);
 	}
 }

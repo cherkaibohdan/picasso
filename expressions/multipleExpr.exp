@@ -1,0 +1,8 @@
+//SinColor
+sin(x+y)
+
+//CosColor
+cos(y*x)
+
+//AbsGreen
+x + y + tan(x*y)
