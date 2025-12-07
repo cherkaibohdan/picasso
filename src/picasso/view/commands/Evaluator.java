@@ -88,7 +88,7 @@ public class Evaluator implements Command<Pixmap> {
 		return ((double) value / bounds) * range + DOMAIN_MIN;
 	}
 
-	/**
+	/** 
 	 * Phil 12/7 
 	 * Everything above's the same.  ^
 	 * my new extension for "generate expressions based on a string"

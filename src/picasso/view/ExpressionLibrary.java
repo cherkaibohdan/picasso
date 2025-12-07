@@ -25,7 +25,7 @@ public class ExpressionLibrary {
         "waves",    "sin(x) + sin(y)"
     );
 
-    /**
+    /** 
      *Returns the full expression assoc w keyword,
      *or null if no preset exists.
      */
