@@ -14,7 +14,7 @@ public class ExpressionLibrary {
     	//Squaring x and y creates radial distance from the center, applying sin() to that distance produces a pattern of circular bands.
         "rings",    "sin(x*x+ y*y)",
         
-       
+      
         //2. Checkers: 
         //taking the floor pushes each value into blocky reigon which makes it look like a checkerboard then multiplying by x*y 
         //flips the sign in different quadrants 
