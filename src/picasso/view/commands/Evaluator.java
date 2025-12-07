@@ -101,7 +101,7 @@ public class Evaluator implements Command<Pixmap> {
 	    if (expressionInput !=null) { //can't be null 
 	        expression= expressionInput.getText();
 	    }
-	    
+	   
 	    //available options are "rings", "checkers", and "waves" 
 	    String preset=picasso.view.ExpressionLibrary.lookup(expression);//find epression in the ExpressionLibrary I just made. is it a preset keyword?
 	    if (preset!= null) { 
