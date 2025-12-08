@@ -27,19 +27,11 @@ public class Frame extends JFrame {
 	
 	// Instance variable for user input
 	private JTextField expressionInput;
-	
-	
-	
-	
+
 	
 	//
 	//expressionsLibraryDropdown
 	public static JComboBox assignmentsLibraryDropdown;
-	//the map of Assignments that populate the DropDwon
-//	public static Map<String, ExpressionTreeNode> MapOfAssignments;
-	
-	
-	
 	
 	
 	public Frame(Dimension size) {
@@ -70,38 +62,15 @@ public class Frame extends JFrame {
 		
 		
 		
-		
-		
-		
-		
-		
-
 		//
 		//creating the dropDown
 		assignmentsLibraryDropdown = new JComboBox(); 
 		commands.add(assignmentsLibraryDropdown);	
+		assignmentsLibraryDropdown.setPreferredSize(new Dimension(100, 25));
+		
+		
 		//
-//		//clears the map before working with it (just for this test) 
-//		IdentifierAnalyzer.clearTheVariables();
-		//
-		//adds an assignment to the map before testing dropDown
-		IdentifierAnalyzer.setMapExpressionTreeNode("z", new Sin(new X()));
-		IdentifierAnalyzer.setMapExpressionTreeNode("o", new Addition(new X(), new Constant(1)));
-		IdentifierAnalyzer.setMapExpressionTreeNode("i", new Sin(new Y()));
-
-		//
-		//gets the copy of a Map
-//		MapOfAssignments = IdentifierAnalyzer.getTheMapCopyWithoutXandY();
-		//
-		//populating the DropDown library with map entries
-//		for (Map.Entry<String, ExpressionTreeNode> entry : MapOfAssignments.entrySet()) {
-//			assignmentsLibraryDropdown.addItem(entry);
-//		}
-		
-		
-		
-		
-		
+		//actionListener for when the user selects one of the assignments in the dropDown
 		
 		
 		
