@@ -3,16 +3,7 @@ package picasso.view;
 import java.awt.BorderLayout;
 import javax.swing.*;
 import java.awt.Dimension;
-import java.util.Map;
-
 import picasso.model.Pixmap;
-import picasso.parser.IdentifierAnalyzer;
-import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Addition;
-import picasso.parser.language.expressions.Constant;
-import picasso.parser.language.expressions.Sin;
-import picasso.parser.language.expressions.X;
-import picasso.parser.language.expressions.Y;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -29,11 +20,16 @@ public class Frame extends JFrame {
 	private JTextField expressionInput;
 
 	
+	
+	
 	//
 	//expressionsLibraryDropdown
-	public static JComboBox assignmentsLibraryDropdown;
+	public static JComboBox<String> assignmentsLibraryDropdown;
 	
 	
+	
+	
+
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
@@ -62,15 +58,17 @@ public class Frame extends JFrame {
 		
 		
 		
+		
+		
+		
 		//
 		//creating the dropDown
-		assignmentsLibraryDropdown = new JComboBox(); 
+		assignmentsLibraryDropdown = new JComboBox<>(); 
 		commands.add(assignmentsLibraryDropdown);	
 		assignmentsLibraryDropdown.setPreferredSize(new Dimension(100, 25));
-		
-		
 		//
 		//actionListener for when the user selects one of the assignments in the dropDown
+		
 		
 		
 		
