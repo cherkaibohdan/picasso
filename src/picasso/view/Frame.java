@@ -64,20 +64,25 @@ public class Frame extends JFrame {
 			}
 		});
 		
-		// Enter key -> add history before evaluating
+		// Enter key handling -> save to history the user input
 		expressionInput.addActionListener(e -> {
 			String expression = expressionInput.getText();
 			if (expression != null && !expression.trim().isEmpty()) {
-				addToHistory(expression);
+				try {
+					//Creates a ThreadedCommand Object for Evaluate and Enter.
+					ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
+					
+					//expressionInput.addActionListener(e -> {
+						// Trigger evaluation when pressing Enter
+					expressionAction.execute(canvas.getPixmap());
+					canvas.refresh();
+				
+					addToHistory(expression);
+				} catch(Exception ex)  {
+					//Don't add to history if error raised in evaluating
+					System.err.println("Error evaluating expression: " + ex.getMessage());
+				}
 			}
-		
-			//Creates a ThreadedCommand Object for Evaluate and Enter.
-			ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
-			
-			//expressionInput.addActionListener(e -> {
-				// Trigger evaluation when pressing Enter
-			expressionAction.execute(canvas.getPixmap());
-			canvas.refresh();
 		});
 		
 		commands.add("Open", new Reader());
@@ -88,13 +93,18 @@ public class Frame extends JFrame {
 				// Add to history before evaluating
 				String expression = expressionInput.getText();
 				if (expression != null && !expression.trim().isEmpty()) {
-					addToHistory(expression);
+					try {
+						//Creates a ThreadedCommand Object for Evaluate and Enter.
+						ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
+						expressionAction.execute(canvas.getPixmap());
+						canvas.refresh();
+					
+						addToHistory(expression);
+					} catch(Exception ex)  {
+						//Don't add to history if error raised in evaluating
+						System.err.println("Error evaluating expression: " + ex.getMessage());
+					}
 				}
-				
-				// Execute evaluator
-				ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
-				expressionAction.execute(target);
-				canvas.refresh();
 			}
 		};
 		
