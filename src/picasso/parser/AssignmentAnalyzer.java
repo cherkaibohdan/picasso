@@ -5,6 +5,7 @@ import java.util.Stack;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
+import picasso.view.Frame;
 
 /**
  * Handles parsing the "=" assignment sign
@@ -55,6 +56,14 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			//adds the key/value to the Map
 			//use a setter instead. don't put directly
 			IdentifierAnalyzer.setMapExpressionTreeNode(variableName, expr);
+			//call the Frame to update the dropdown
+//			Frame.MapOfAssignments = IdentifierAnalyzer.getTheMapCopyWithoutXandY();
+			
+			//directly add the to the dropdown
+			String entry = variableName + "=" + expr.toString();
+			Frame.assignmentsLibraryDropdown.addItem(entry);
+			
+			
 			//it doesn't actually need to return anything since we don't paint the assignment, but this method requires a return 
 			return expr;
 		} else {
@@ -64,10 +73,6 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 	}
 }
 
-//1) the left side should be variable. Check if it's null or expression
-//2) the right side should be expression. Check if it's null or String
-//3) can't be x or y
-//4) check if expr is null 
 
 
 

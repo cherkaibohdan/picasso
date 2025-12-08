@@ -12,6 +12,7 @@ import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Constant;
 import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.X;
+import picasso.parser.language.expressions.Y;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -33,8 +34,9 @@ public class Frame extends JFrame {
 	
 	//
 	//expressionsLibraryDropdown
-	private JComboBox assignmentsLibraryDropdown;
-	
+	public static JComboBox assignmentsLibraryDropdown;
+	//the map of Assignments that populate the DropDwon
+//	public static Map<String, ExpressionTreeNode> MapOfAssignments;
 	
 	
 	
@@ -85,14 +87,16 @@ public class Frame extends JFrame {
 		//adds an assignment to the map before testing dropDown
 		IdentifierAnalyzer.setMapExpressionTreeNode("z", new Sin(new X()));
 		IdentifierAnalyzer.setMapExpressionTreeNode("o", new Addition(new X(), new Constant(1)));
+		IdentifierAnalyzer.setMapExpressionTreeNode("i", new Sin(new Y()));
+
 		//
 		//gets the copy of a Map
-		Map<String, ExpressionTreeNode> MapOfAssignments = IdentifierAnalyzer.getTheMapCopyWithoutXandY();
+//		MapOfAssignments = IdentifierAnalyzer.getTheMapCopyWithoutXandY();
 		//
 		//populating the DropDown library with map entries
-		for (Map.Entry<String, ExpressionTreeNode> entry : MapOfAssignments.entrySet()) {
-			assignmentsLibraryDropdown.addItem(entry);
-		}
+//		for (Map.Entry<String, ExpressionTreeNode> entry : MapOfAssignments.entrySet()) {
+//			assignmentsLibraryDropdown.addItem(entry);
+//		}
 		
 		
 		
