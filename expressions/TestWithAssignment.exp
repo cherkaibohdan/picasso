@@ -1,0 +1,7 @@
+// TestExpWithVar
+var = floor(x)
+y*var
+
+// SecondEg
+var2 = x%y
+var2 + [1,-1,-1]

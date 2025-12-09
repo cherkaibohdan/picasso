@@ -90,8 +90,10 @@ public class Frame extends JFrame {
 				}
 			}
 		});
-
-		commands.add("Open", new Reader());
+		
+		// Refactor: Create one shared evaluator 
+		Evaluator sharedEvaluator = new Evaluator(expressionInput);
+		commands.add("Open", new Reader(sharedEvaluator));
 
 		// Evaluate command that adds input to history
 		Command<Pixmap> evaluateCommand = new Command<Pixmap>() {
@@ -152,12 +154,18 @@ public class Frame extends JFrame {
 		String inputString = expressionInput.getText();
 		// Collapse multiple whitespaces into a single space
 		String entry = inputString.replaceAll("\\s+", " ");
+		// Check if this is an assignment (contains '=')
+		int indexOfEqualsInEntry = entry.indexOf("=");
+		if (indexOfEqualsInEntry == -1) {
+			// Not an assignment, don't add to dropdown
+			return;
+		}
 		// flag that the assignment has been replaced
 		boolean itemRepeated = false;
 		// check if the variable name already exists in the dropDown
 		for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
 			String item = (String) Frame.assignmentsLibraryDropdown.getItemAt(i);
-			int indexOfEqualsInEntry = entry.indexOf("=");
+			//int indexOfEqualsInEntry = entry.indexOf("=");
 			if (item.indexOf("=") == indexOfEqualsInEntry
 					&& item.startsWith(entry.substring(0, indexOfEqualsInEntry))) {
 				assignmentsLibraryDropdown.removeItemAt(i);
