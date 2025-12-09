@@ -21,6 +21,7 @@ import picasso.view.commands.*;
  *
  * @author Robert Duvall (rcd@cs.duke.edu)
  * @author Leon Hoang
+ * @author Bohdan Cherkai
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
