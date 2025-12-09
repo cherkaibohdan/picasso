@@ -58,29 +58,8 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			IdentifierAnalyzer.setMapExpressionTreeNode(variableName, expr);
 			
 			
-			
-			
-			
-			
-			//call the Frame to update the dropdown
-			//directly add the to the dropdown
-			
-			String entry = variableName + "=" + expr;
-			//flag that the item has been replaced
-			boolean itemRepeated = false;
-			//check if the variable name already exists in the dropDown
-			for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
-				String item = (String) Frame.assignmentsLibraryDropdown.getItemAt(i);
-				if (item.startsWith(variableName)) {
-					Frame.assignmentsLibraryDropdown.removeItemAt(i);
-					Frame.assignmentsLibraryDropdown.insertItemAt(entry, i);
-					itemRepeated = true;
-					break; 
-				}			
-			}
-			if (!itemRepeated) {
-				Frame.assignmentsLibraryDropdown.addItem(entry);
-			}
+			//call the frame to update the dropDown
+			Frame.updateTheDropDown();
 			
 			
 			//get the text from the text field

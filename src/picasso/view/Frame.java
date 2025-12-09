@@ -20,7 +20,7 @@ import picasso.view.commands.*;
 public class Frame extends JFrame {
 	
 	// Instance variable for user input
-	private JTextField expressionInput;
+	private static JTextField expressionInput;
 
 	
 	
@@ -77,39 +77,7 @@ public class Frame extends JFrame {
 				expressionInput.setText(assignmentSelected);
 			}
 		});
-		
-		//
-		//updates the dropDown
-		public static void updateTheDropDown(String assignment) {
-			String entry = assignment;
-			//get the name portion of the String
-			int indexOfEqualsInEntry = entry.indexOf("=");
-			String variableName = assignment
-			//flag that the item has been replaced
-			boolean itemRepeated = false;
-			//check if the variable name already exists in the dropDown
-			for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
-				String item = (String) Frame.assignmentsLibraryDropdown.getItemAt(i);
-				int indexOfEqualsInEntry = entry.indexOf("=");
-				if (item.indexOf("=") == indexOfEqualsInEntry && item.startsWith(entry.substring(0, indexOfEqualsInEntry))) {
-					assignmentsLibraryDropdown.removeItemAt(i);
-					assignmentsLibraryDropdown.insertItemAt(entry, i);
-					itemRepeated = true;
-					break; 
-				}			
-			}
-			if (!itemRepeated) {
-				Frame.assignmentsLibraryDropdown.addItem(entry);
-			}
-		}
-		
-		
-		
 	
-		
-		
-		
-		
 		
 		// Create a panel to hold the text field and buttons
 		JPanel commandPanel = new JPanel(new BorderLayout());
@@ -121,4 +89,27 @@ public class Frame extends JFrame {
 		getContentPane().add(commandPanel, BorderLayout.NORTH);
 		pack();
 	}
+	
+	//
+	//updates the dropDown
+	public static void updateTheDropDown() {
+		String entry = expressionInput.getText();
+		//flag that the item has been replaced
+		boolean itemRepeated = false;
+		//check if the variable name already exists in the dropDown
+		for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
+			String item = (String) Frame.assignmentsLibraryDropdown.getItemAt(i);
+			int indexOfEqualsInEntry = entry.indexOf("=");
+			if (item.indexOf("=") == indexOfEqualsInEntry && item.startsWith(entry.substring(0, indexOfEqualsInEntry))) {
+				assignmentsLibraryDropdown.removeItemAt(i);
+				assignmentsLibraryDropdown.insertItemAt(entry, i);
+				itemRepeated = true;
+				break; 
+			}			
+		}
+		if (!itemRepeated) {
+			Frame.assignmentsLibraryDropdown.addItem(entry);
+		}
+	}
+	
 }
