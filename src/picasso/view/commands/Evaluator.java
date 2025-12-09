@@ -44,6 +44,16 @@ public class Evaluator implements Command<Pixmap> {
 	public Evaluator(JTextField expressionInput) {
 		this.expressionInput = expressionInput;
 	}
+	
+	/**
+	 * Sets a new expression for the evaluator (support file Reader)
+	 * @param expression the new expression string
+	 */
+	public void setExpression(String expression) {
+		this.expression = expression;
+		// Clear expressionInput if using JTextField constructor
+		this.expressionInput = null;
+	}
 
 	/**
 	 * Evaluate an expression for each point in the image.

@@ -3,11 +3,16 @@ package picasso.view.commands;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import picasso.model.Pixmap;
+import picasso.parser.Tokenizer;
+import picasso.parser.tokens.EOFToken;
+import picasso.parser.tokens.Token;
 import picasso.util.FileCommand;
 
 /**
@@ -17,12 +22,16 @@ import picasso.util.FileCommand;
  * @author Leon Hoang
  */
 public class Reader extends FileCommand<Pixmap> {
+	
+	private Evaluator evaluator; // a shared evaluator
 
 	/**
-	 * Creates a Reader object, which prompts users for image files to open
+	 * Creates a Reader object with a shared evaluator
+	 * @param evaluator the evaluator
 	 */
-	public Reader() {
+	public Reader(Evaluator evaluator) {
 		super(JFileChooser.OPEN_DIALOG);
+		this.evaluator = evaluator;
 	}
 
 	/**
@@ -43,21 +52,25 @@ public class Reader extends FileCommand<Pixmap> {
 			} else {
 
 				try {
-					String fileContent = readFileContent(fileName);
+					List<String> fileContent = readFileContent(fileName);
 					
-					if (fileContent == null || fileContent.trim().isEmpty()) {
-						throw new Exception("File is empty");
+					if (fileContent.isEmpty()) {
+						throw new Exception("File contains no valid expressions");
 					}
 					
-					// Refactoring: Use only 1 Evaluator
-					Evaluator evaluator = new Evaluator(fileContent);
-					evaluator.execute(target);
+					// Refactoring: Use only 1 Evaluator to evaluate all valid expressions
+					for (String expression : fileContent) {
+						evaluator.setExpression(expression);
+						evaluator.execute(target);
+					}
+					
+					//Evaluator evaluator = new Evaluator(fileContent);
+					//evaluator.execute(target);
 
 				} catch (Exception e) {
 					// ONLY show error dialog to user for actual file/expression errors.
-					//if (fileName != null && !fileName.trim().isEmpty()) {
-						JOptionPane.showMessageDialog(null, "Error reading expression from file:\n" + e.getMessage(),
-								"Error", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Error reading expression from file:\n" + e.getMessage(),
+							"Error", JOptionPane.ERROR_MESSAGE);
 				
 				}
 			}
@@ -65,22 +78,43 @@ public class Reader extends FileCommand<Pixmap> {
 	}
 	
 	/**
-	 * Reads entire file content as a single string. Tokenizer will handle comment
-	 * removal already.
+	 * Reads entire file and collect all valid expressions in there
 	 * @param filename the filename
-	 * @throws IOException
+	 * @return a list of valid expressions in file
+	 * @throws IOException if file cannot be read
 	 */
-	private String readFileContent(String fileName) throws IOException {
+	private List<String> readFileContent(String fileName) throws IOException {
+		List<String> validExpressions = new ArrayList<>();
 		BufferedReader reader = new BufferedReader(new FileReader(fileName));
-		StringBuilder content = new StringBuilder();
+		//StringBuilder content = new StringBuilder();
 		String line;
+		Tokenizer tokenizer = new Tokenizer();
 		
 		while ((line = reader.readLine()) != null) {
-			content.append(line).append("\n");
+			line = line.trim();
+			if (line.isEmpty()) {
+				continue;
+			}
+			
+			try {
+				List<Token> tokens = tokenizer.parseTokens(line);
+				if (!tokens.isEmpty() && !tokens.get(0).equals(EOFToken.getInstance())) {
+					validExpressions.add(line);
+				}
+			} catch(Exception e) {
+				System.err.println("Skipping valid expression: " + line);
+			}
 		}
 		reader.close();
 		
-		return content.toString();
+		return validExpressions;
+		
+//		while ((line = reader.readLine()) != null) {
+//			content.append(line).append("\n");
+//		}
+//		reader.close();
+		
+//		return content.toString();
 	}
 
 	/**
