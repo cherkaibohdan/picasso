@@ -90,13 +90,10 @@ public class Frame extends JFrame {
 	
 	
 	
-	//item.equals = 
-	
-	
-	
-	
-	//
-	//updates the dropDown
+	/**
+	 * updates the DropDown of assignments with the newest user input
+	 * 
+	 */
 	public static void updateTheDropDown() {
 		String inputString = expressionInput.getText();        
         // Collapse multiple whitespaces into a single space
