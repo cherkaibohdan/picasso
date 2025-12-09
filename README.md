@@ -13,6 +13,10 @@ as your application grows, you may need to refactor.
 
 See the specification for Picasso on the course web site.
 
+## Extensions
+
+1. Allow users to use the up and down arrows to move through the history of expressions 
+
 ## Running Picasso
 
 To run Picasso, run `picasso.Main`
