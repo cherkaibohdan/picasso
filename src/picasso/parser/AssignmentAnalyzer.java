@@ -44,12 +44,10 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			}
 			//adds the key/value to the Map using a setter
 			IdentifierAnalyzer.setMapExpressionTreeNode(variableName, expr);
-			//call the frame to update the dropDown
+			//calls the frame to update the dropDown
 			Frame.updateTheDropDown();
-			//it doesn't actually need to return anything since we don't paint the assignment, but this method requires a return 
 			return expr;
 		} else {
-			//rename the argument
 			throw new ParseException("Assignments must follow this format: variable = expression. Used " + variable + " as variable.");
 		}
 	}

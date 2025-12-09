@@ -73,7 +73,9 @@ public class Frame extends JFrame {
 	}
 	
 	/**
-	 * updates the DropDown Library of assignments with the newest user input
+	 * updates the DropDown Library of assignments from the GUI text entry box 
+	 * if the variable hasn't been seen before -> adds it to the end
+	 * if the variable is already present, replaces the expression 
 	 * 
 	 */
 	public static void updateTheDropDown() {
