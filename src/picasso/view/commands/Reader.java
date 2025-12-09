@@ -63,9 +63,6 @@ public class Reader extends FileCommand<Pixmap> {
 						evaluator.setExpression(expression);
 						evaluator.execute(target);
 					}
-					
-					//Evaluator evaluator = new Evaluator(fileContent);
-					//evaluator.execute(target);
 
 				} catch (Exception e) {
 					// ONLY show error dialog to user for actual file/expression errors.
@@ -86,7 +83,6 @@ public class Reader extends FileCommand<Pixmap> {
 	private List<String> readFileContent(String fileName) throws IOException {
 		List<String> validExpressions = new ArrayList<>();
 		BufferedReader reader = new BufferedReader(new FileReader(fileName));
-		//StringBuilder content = new StringBuilder();
 		String line;
 		Tokenizer tokenizer = new Tokenizer();
 		
@@ -108,13 +104,6 @@ public class Reader extends FileCommand<Pixmap> {
 		reader.close();
 		
 		return validExpressions;
-		
-//		while ((line = reader.readLine()) != null) {
-//			content.append(line).append("\n");
-//		}
-//		reader.close();
-		
-//		return content.toString();
 	}
 
 	/**

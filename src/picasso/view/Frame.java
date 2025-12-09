@@ -154,14 +154,12 @@ public class Frame extends JFrame {
 		String inputString = expressionInput.getText();
 		// Collapse multiple whitespaces into a single space
 		String entry = inputString.replaceAll("\\s+", " ");
-		
 		// Check if this is an assignment (contains '=')
 		int indexOfEqualsInEntry = entry.indexOf("=");
 		if (indexOfEqualsInEntry == -1) {
 			// Not an assignment, don't add to dropdown
 			return;
 		}
-		
 		// flag that the assignment has been replaced
 		boolean itemRepeated = false;
 		// check if the variable name already exists in the dropDown
