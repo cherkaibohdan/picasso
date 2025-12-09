@@ -21,18 +21,8 @@ public class Frame extends JFrame {
 	
 	// Instance variable for user input
 	private static JTextField expressionInput;
-
-	
-	
-	
-	//
 	//expressionsLibraryDropdown
 	public static JComboBox<String> assignmentsLibraryDropdown;
-	
-	
-	
-	
-
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
@@ -58,19 +48,14 @@ public class Frame extends JFrame {
 		commands.add("Evaluate", expressionAction);
 		commands.add("Save", new Writer());
 		
-		
-		//
 		//creating the dropDown
 		assignmentsLibraryDropdown = new JComboBox<>(); 
 		commands.add(assignmentsLibraryDropdown);	
 		assignmentsLibraryDropdown.setPreferredSize(new Dimension(100, 25));
-		//
 		//actionListener for when the user selects one of the assignments in the dropDown
 		assignmentsLibraryDropdown.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				System.out.println("dropBox changed");
 				String assignmentSelected = (String) assignmentsLibraryDropdown.getSelectedItem(); 
-				System.out.println("new item selected = " + assignmentSelected);
 				expressionInput.setText(assignmentSelected);
 			}
 		});
@@ -87,18 +72,15 @@ public class Frame extends JFrame {
 		pack();
 	}
 	
-	
-	
-	
 	/**
-	 * updates the DropDown of assignments with the newest user input
+	 * updates the DropDown Library of assignments with the newest user input
 	 * 
 	 */
 	public static void updateTheDropDown() {
 		String inputString = expressionInput.getText();        
         // Collapse multiple whitespaces into a single space
         String entry = inputString.replaceAll("\\s+", " ");
-		//flag that the item has been replaced
+		//flag that the assignment has been replaced
 		boolean itemRepeated = false;
 		//check if the variable name already exists in the dropDown
 		for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
@@ -108,7 +90,6 @@ public class Frame extends JFrame {
 				assignmentsLibraryDropdown.removeItemAt(i);
 				assignmentsLibraryDropdown.insertItemAt(entry, i);
 				assignmentsLibraryDropdown.setSelectedIndex(i);
-				System.out.println("set on a new selected index");
 				itemRepeated = true;
 				break; 
 			}			
