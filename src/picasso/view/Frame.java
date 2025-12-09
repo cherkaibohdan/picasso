@@ -169,7 +169,7 @@ public class Frame extends JFrame {
 		}
 	}
 	
-	 * Add expression to history
+	/** Add expression to history
 	 * @param expression the input expression
 	 */
 	private void addToHistory(String expression) {
