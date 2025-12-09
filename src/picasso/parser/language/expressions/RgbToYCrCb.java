@@ -20,7 +20,7 @@ public class RgbToYCrCb extends UnaryFunction {
 	 * Evaluates this expression at the given (x, y) point by evaluating the rgbToYCrCb of the function's parameter
 	 * @param x: x value being passed in
 	 * @param y: y value output
-	 * @return the color from evaluating the RGB to YCrCb of the expression's parameter's absolute value
+	 * @return the color from evaluating the RGB to YCrCb of the expression's parameter
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {

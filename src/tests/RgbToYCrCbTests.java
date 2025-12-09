@@ -48,8 +48,7 @@ class RgbToYCrCbTests {
 	@Test
 	public void testRgbToYCrCbEvaluation() {
 		RgbToYCrCb myTree = new RgbToYCrCb(new X());
-		
-		// Test grayscale values (R=G=B) - should result in Cb=0, Cr=0
+
 		// At x=0: RGB(0,0,0) -> Y=0, Cb=0, Cr=0
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(0, -1));
 		
@@ -61,11 +60,11 @@ class RgbToYCrCbTests {
 		double yNeg1 = 0.299 * (-1) + 0.587 * (-1) + 0.114 * (-1); // = -1
 		assertEquals(new RGBColor(yNeg1, 0, 0), myTree.evaluate(-1, -1));
 		
-		// Test with different x values (all grayscale)
+		// Test with different x values 
 		double[] tests = {-1, -.5, 0, .5, 1};
 		for (double testVal : tests) {
 			double expectedY = 0.299 * testVal + 0.587 * testVal + 0.114 * testVal;
-			// For grayscale (R=G=B), Cb and Cr should be 0
+
 			assertEquals(new RGBColor(expectedY, 0, 0),
 					myTree.evaluate(testVal, -.7));
 			assertEquals(new RGBColor(expectedY, 0, 0),
