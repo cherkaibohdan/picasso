@@ -1,12 +1,18 @@
 package picasso.view;
 
 import java.awt.BorderLayout;
+
 import javax.swing.*;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
+import java.util.List;
 
 import picasso.model.Pixmap;
+import picasso.util.Command;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
@@ -14,7 +20,7 @@ import picasso.view.commands.*;
  * Main container for the Picasso application
  *
  * @author Robert Duvall (rcd@cs.duke.edu)
- * 
+ * @author Leon Hoang
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -23,8 +29,17 @@ public class Frame extends JFrame {
 	private static JTextField expressionInput;
 	//expressionsLibraryDropdown
 	public static JComboBox<String> assignmentsLibraryDropdown;
+	
+	// Instance variables - history tracking
+	private List<String> expressionHistory;
+	private int historyIndex;
+	
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		
+		//Initialize history array list
+		expressionHistory = new ArrayList<>();
+		historyIndex = -1;
 
 		// create GUI components
 		Canvas canvas = new Canvas(this);
@@ -35,17 +50,69 @@ public class Frame extends JFrame {
 		
 		// Handling user input
 		expressionInput = new JTextField(50); // text box is 50 columns wide
-		//Creates a ThreadedCommand Object for Evaluate and Enter.
-		ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
 		
+		// Add key listener for up and down arrow navigation
+		expressionInput.addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+			// Up arrow - go back in history
+				if (e.getKeyCode() == KeyEvent.VK_UP) {
+					navigateHistory(-1);
+					e.consume();
+				}
+				// Down arrow - go forward in history
+				else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+					navigateHistory(1);
+					e.consume();
+				}
+			}
+		});
+		
+		// Enter key handling -> save to history the user input
 		expressionInput.addActionListener(e -> {
-			// Trigger evaluation when pressing Enter
-			expressionAction.execute(canvas.getPixmap());
-			canvas.refresh();
+			String expression = expressionInput.getText();
+			if (expression != null && !expression.trim().isEmpty()) {
+				try {
+					//Creates a ThreadedCommand Object for Evaluate and Enter.
+					ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
+					
+					//expressionInput.addActionListener(e -> {
+						// Trigger evaluation when pressing Enter
+					expressionAction.execute(canvas.getPixmap());
+					canvas.refresh();
+				
+					addToHistory(expression);
+				} catch(Exception ex)  {
+					//Don't add to history if error raised in evaluating
+					System.err.println("Error evaluating expression: " + ex.getMessage());
+				}
+			}
 		});
 		
 		commands.add("Open", new Reader());
-		commands.add("Evaluate", expressionAction);
+		
+		// Evaluate command that adds input to history
+		Command<Pixmap> evaluateCommand = new Command<Pixmap>() {
+			public void execute(Pixmap target) {
+				// Add to history before evaluating
+				String expression = expressionInput.getText();
+				if (expression != null && !expression.trim().isEmpty()) {
+					try {
+						//Creates a ThreadedCommand Object for Evaluate and Enter.
+						ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas, new Evaluator(expressionInput));
+						expressionAction.execute(canvas.getPixmap());
+						canvas.refresh();
+					
+						addToHistory(expression);
+					} catch(Exception ex)  {
+						//Don't add to history if error raised in evaluating
+						System.err.println("Error evaluating expression: " + ex.getMessage());
+					}
+				}
+			}
+		};
+		
+		commands.add("Evaluate", evaluateCommand);
 		commands.add("Save", new Writer());
 		
 		//creating the dropDown
@@ -102,4 +169,43 @@ public class Frame extends JFrame {
 		}
 	}
 	
+	 * Add expression to history
+	 * @param expression the input expression
+	 */
+	private void addToHistory(String expression) {
+		// Don't add if the same as last entry
+		if (!expressionHistory.isEmpty() && 
+				expressionHistory.get(expressionHistory.size()-1).equals(expression)) {
+			historyIndex = expressionHistory.size();
+			return;
+		}
+		
+		expressionHistory.add(expression);
+		historyIndex = expressionHistory.size(); // point to after last entry
+	}
+	
+	/**
+	 * Navigate through input history
+	 * @param direction -1 for up arrow (going back), 1 for down array (going forward)
+	 */
+	private void navigateHistory(int direction) {
+		if (expressionHistory.isEmpty()) {
+			return;
+		}
+		
+		// Update history index
+		historyIndex += direction;
+		
+		// Clamp to valid range
+		if (historyIndex < 0) {
+			historyIndex = 0;
+		} else if (historyIndex >= expressionHistory.size()) {
+			historyIndex = expressionHistory.size();
+			expressionInput.setText(""); // Clear text box
+			return;
+		}
+		
+		// Display expression at the current index
+		expressionInput.setText(expressionHistory.get(historyIndex));
+	}
 }
