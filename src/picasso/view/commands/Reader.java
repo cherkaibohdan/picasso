@@ -52,35 +52,6 @@ public class Reader extends FileCommand<Pixmap> {
 					// Refactoring: Use only 1 Evaluator
 					Evaluator evaluator = new Evaluator(fileContent);
 					evaluator.execute(target);
-					
-					// Read expression from file
-//					BufferedReader reader = new BufferedReader(new FileReader(fileName));
-//					String line;
-//					boolean foundExpression = false;
-//
-//					// Read lines until we find a non-comment, non-empty line
-//					while ((line = reader.readLine()) != null) {
-//						line = line.trim();
-//						// Skip empty lines and comment lines
-//						if (!line.isEmpty() && !line.startsWith("//")) {
-//							//expression = line;
-//							//break;
-//							Evaluator evaluator = new Evaluator(line);
-//							evaluator.execute(target);
-//							foundExpression = true;
-//						}
-//					}
-//					reader.close();
-//
-//					// Check empty files or null expression
-//					//if (expression == null || expression.trim().isEmpty()) {
-//					if (!foundExpression) {
-//						throw new Exception("File is empty or contains no expression");
-//					}
-//
-//					// Use Evaluator to generate image from expression
-//					//Evaluator evaluator = new Evaluator(expression);
-//					//evaluator.execute(target);
 
 				} catch (Exception e) {
 					// ONLY show error dialog to user for actual file/expression errors.
