@@ -59,11 +59,6 @@ public class Frame extends JFrame {
 		commands.add("Save", new Writer());
 		
 		
-		
-		
-		
-		
-		
 		//
 		//creating the dropDown
 		assignmentsLibraryDropdown = new JComboBox<>(); 
@@ -73,7 +68,9 @@ public class Frame extends JFrame {
 		//actionListener for when the user selects one of the assignments in the dropDown
 		assignmentsLibraryDropdown.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				System.out.println("dropBox changed");
 				String assignmentSelected = (String) assignmentsLibraryDropdown.getSelectedItem(); 
+				System.out.println("new item selected = " + assignmentSelected);
 				expressionInput.setText(assignmentSelected);
 			}
 		});
@@ -90,10 +87,20 @@ public class Frame extends JFrame {
 		pack();
 	}
 	
+	
+	
+	
+	//item.equals = 
+	
+	
+	
+	
 	//
 	//updates the dropDown
 	public static void updateTheDropDown() {
-		String entry = expressionInput.getText();
+		String inputString = expressionInput.getText();        
+        // Collapse multiple whitespaces into a single space
+        String entry = inputString.replaceAll("\\s+", " ");
 		//flag that the item has been replaced
 		boolean itemRepeated = false;
 		//check if the variable name already exists in the dropDown
@@ -103,12 +110,15 @@ public class Frame extends JFrame {
 			if (item.indexOf("=") == indexOfEqualsInEntry && item.startsWith(entry.substring(0, indexOfEqualsInEntry))) {
 				assignmentsLibraryDropdown.removeItemAt(i);
 				assignmentsLibraryDropdown.insertItemAt(entry, i);
+				assignmentsLibraryDropdown.setSelectedIndex(i);
+				System.out.println("set on a new selected index");
 				itemRepeated = true;
 				break; 
 			}			
 		}
 		if (!itemRepeated) {
 			Frame.assignmentsLibraryDropdown.addItem(entry);
+			assignmentsLibraryDropdown.setSelectedIndex(assignmentsLibraryDropdown.getItemCount()-1);
 		}
 	}
 	
