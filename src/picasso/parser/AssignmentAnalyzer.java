@@ -56,9 +56,16 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			//adds the key/value to the Map
 			//use a setter instead. don't put directly
 			IdentifierAnalyzer.setMapExpressionTreeNode(variableName, expr);
+			
+			
+			
+			
+			
+			
 			//call the Frame to update the dropdown
 			//directly add the to the dropdown
-			String entry = variableName + "=" + expr.toString();
+			
+			String entry = variableName + "=" + expr;
 			//flag that the item has been replaced
 			boolean itemRepeated = false;
 			//check if the variable name already exists in the dropDown
@@ -74,6 +81,17 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			if (!itemRepeated) {
 				Frame.assignmentsLibraryDropdown.addItem(entry);
 			}
+			
+			
+			//get the text from the text field
+			//make a method in the frame that assignmentanalyzer accesses
+			//fix the starts with cause a = 1 and abeneezer start with the same
+			
+			
+			
+			
+			
+			
 			//it doesn't actually need to return anything since we don't paint the assignment, but this method requires a return 
 			return expr;
 		} else {

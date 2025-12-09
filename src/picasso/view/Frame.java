@@ -3,6 +3,9 @@ package picasso.view;
 import java.awt.BorderLayout;
 import javax.swing.*;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import picasso.model.Pixmap;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
@@ -68,10 +71,41 @@ public class Frame extends JFrame {
 		assignmentsLibraryDropdown.setPreferredSize(new Dimension(100, 25));
 		//
 		//actionListener for when the user selects one of the assignments in the dropDown
+		assignmentsLibraryDropdown.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String assignmentSelected = (String) assignmentsLibraryDropdown.getSelectedItem(); 
+				expressionInput.setText(assignmentSelected);
+			}
+		});
+		
+		//
+		//updates the dropDown
+		public static void updateTheDropDown(String assignment) {
+			String entry = assignment;
+			//get the name portion of the String
+			int indexOfEqualsInEntry = entry.indexOf("=");
+			String variableName = assignment
+			//flag that the item has been replaced
+			boolean itemRepeated = false;
+			//check if the variable name already exists in the dropDown
+			for (int i = 0; i < Frame.assignmentsLibraryDropdown.getItemCount(); i++) {
+				String item = (String) Frame.assignmentsLibraryDropdown.getItemAt(i);
+				int indexOfEqualsInEntry = entry.indexOf("=");
+				if (item.indexOf("=") == indexOfEqualsInEntry && item.startsWith(entry.substring(0, indexOfEqualsInEntry))) {
+					assignmentsLibraryDropdown.removeItemAt(i);
+					assignmentsLibraryDropdown.insertItemAt(entry, i);
+					itemRepeated = true;
+					break; 
+				}			
+			}
+			if (!itemRepeated) {
+				Frame.assignmentsLibraryDropdown.addItem(entry);
+			}
+		}
 		
 		
 		
-		
+	
 		
 		
 		
