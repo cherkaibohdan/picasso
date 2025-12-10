@@ -23,8 +23,7 @@ import picasso.util.FileCommand;
  * @author Leon Hoang
  */
 public class Reader extends FileCommand<Pixmap> {
-	
-	private Evaluator evaluator; // a shared evaluator
+
 	private JTextField expressionInput;
 
 	/**
@@ -32,9 +31,8 @@ public class Reader extends FileCommand<Pixmap> {
 	 * @param evaluator the evaluator
 	 * @param expressionInput text field to update last expression imported from file
 	 */
-	public Reader(Evaluator evaluator, JTextField expressionInput) {
+	public Reader(JTextField expressionInput) {
 		super(JFileChooser.OPEN_DIALOG);
-		this.evaluator = evaluator;
 		this.expressionInput = expressionInput;
 	}
 
@@ -62,18 +60,27 @@ public class Reader extends FileCommand<Pixmap> {
 						throw new Exception("File contains no valid expressions");
 					}
 					
-					String lastExpression = null;
-					// Refactoring: Use only 1 Evaluator to evaluate all valid expressions
-					for (String expression : fileContent) {
-						evaluator.setExpression(expression);
-						evaluator.execute(target);
-						lastExpression = expression;
+					String lastExpression = fileContent.get(fileContent.size()-1);
+					
+					// Put the last valid expression in the text field
+					if (expressionInput != null) {
+						expressionInput.setText(lastExpression);
+						expressionInput.requestFocusInWindow();
 					}
+					
+					//String lastExpression = null;
+					// Refactoring: Use only 1 Evaluator to evaluate all valid expressions
+					//for (String expression : fileContent) {
+					//	evaluator.setExpression(expression);
+					//	evaluator.execute(target);
+					//	lastExpression = expression;
+					//}
 					
 					// Set the last valid expression in the text field so user can edit if they want
 					if (lastExpression != null && expressionInput != null) {
 						expressionInput.setText(lastExpression);
 					}
+					
 
 				} catch (Exception e) {
 					// ONLY show error dialog to user for actual file/expression errors.
