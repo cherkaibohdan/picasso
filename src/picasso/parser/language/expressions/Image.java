@@ -93,28 +93,6 @@ public class Image extends ExpressionTreeNode {
 		}
 	}
 
-	public void setSize(Dimension size) {
-		setSize(size.width, size.height);
-	}
-
-	/**
-	 * Changes the size of the image to the given width and height
-	 * 
-	 * @param width  the new width of the image
-	 * @param height the new height of the image
-	 */
-	public void setSize(int width, int height) {
-		if (width != mySize.width || height != mySize.height) {
-			Dimension newSize = new Dimension(width, height);
-			if (width > mySize.width || height > mySize.height) {
-				myImage = copyImage(mySize, newSize, myImage);
-			} else {
-				// TODO: BUGBUG: scale image down instead?
-				myImage = myImage.getSubimage(0, 0, width, height);
-			}
-			mySize = newSize;
-		}
-	}
 
 	/**
 	 * Read the image named by fileName
@@ -128,28 +106,11 @@ public class Image extends ExpressionTreeNode {
 			myImage = ImageIO.read(new File(myFileName));
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (IOException e) {
-			createImage(DEFAULT_SIZE.width, DEFAULT_SIZE.height, DEFAULT_COLOR);
 			e.printStackTrace();
-			throw new ParseException("Couldn't read the image \"" + fileName + "\" - displaying default");
+			throw new ParseException("Couldn't read the image \"" + fileName + "\"");
 		}
 	}
 
-	/**
-	 * Write the current image to a file as a jpg.
-	 * 
-	 * @param fileName the name of the file to write the image to
-	 */
-	public void write(String fileName) {
-		try {
-			ImageIO.write(myImage, "jpg", new File(fileName));
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-
-	public void paint(Graphics pen) {
-		pen.drawImage(myImage, 0, 0, mySize.width, mySize.height, null);
-	}
 
 	private void createImage(int width, int height, Color color) {
 		myFileName = DEFAULT_NAME;
@@ -162,33 +123,44 @@ public class Image extends ExpressionTreeNode {
 		}
 	}
 
-	private BufferedImage copyImage(Dimension from, Dimension to, BufferedImage original) {
-		int[] data = new int[from.width * from.height];
-		original.getRGB(0, 0, from.width, from.height, data, 0, from.width);
-
-		BufferedImage result = new BufferedImage(to.width, to.height, BufferedImage.TYPE_INT_RGB);
-		result.setRGB(0, 0, from.width, from.height, data, 0, from.width);
-		return result;
+	/**
+	 * A function that normalizes each coordinate that is, 
+	 * we map f: [-1,1] -> [0,1], where -1 -> 0, and 1 -> 1
+	 * 
+	 * @param component - the coordinate in the domain space [-1,1].
+	 * @return the mapped component in the domain space [0,1]
+	 */
+	
+	public static double normalized(double component) {
+		return (component+1)/2.0;
+		
 	}
+	
+	/**
+	 * A function that scales a normalized coordinate from the domain [0,1] to scale [-min, max].
+	 * The map is a simple map, following f:[0,1] -> [min,max], where 0->min, 1->max.
+	 * This is given by a function defined as f:= min + component*(max - min), eg.
+	 * f(0) = min, f(1) = max.
+	 * 
+	 * 
+	 * @param component - already normalized component in the domain space [0,1]
+	 * @param min - the minimum of the scaled space
+	 * @param max - the maximum of the scaled space
+	 * @return pixel mapped to the domain space [min, max]
+	 */
+	public static double mapToScale(double component, double min, double max) {
+		return min + component * (max-min);
+	}
+	
 	
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		// given x (or y) coordinate in [-1,1] should first convert it to the image space domain.
-		// first, we understand that we have a [-1,1]x[-1,1] space given x and y.
-		// but an image is represented in [0, width-1]x[0,height-1] space, so we want to get there.
 		
-		// so we first normalize each coordinate that is, we map f: [-1,1] -> [0,1], where -1 -> 0, and 1 -> 1
-		// and this map is just f(x) = (x+1)/2, so
+		double convertedX = normalized(x);
+		double convertedY = normalized(y);
 		
-		double convertedX = (x+1)/2.0;
-		double convertedY = (y+1)/2.0;
-		
-		// now we need to map the normalized coordinate to the image space. That is, we want to define 
-		// f: [0,1] -> [0, upperBound - 1], where 0 -> 0 and 1 -> upperBound-1, where [0, upperBound-1] is basically 
-		// [0, height-1] in y direction and [0, width - 1] in x direction. This is given by f(x) = x*(upperBound-1). 
-		
-		int xPixel = (int) (convertedX * (myImage.getWidth() - 1));
-		int yPixel = (int) (convertedY * (myImage.getHeight() - 1));
+		int xPixel = (int) mapToScale(convertedX, 0, myImage.getWidth() - 1);
+		int yPixel = (int) mapToScale(convertedY, 0, myImage.getHeight() - 1);
 		
 		
 		return new RGBColor(this.getColor(xPixel, yPixel));
