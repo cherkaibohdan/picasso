@@ -123,7 +123,7 @@ public class Reader extends FileCommand<Pixmap> {
 	 * @param fileName the file name
 	 * @return true if it's an image file, false otherwise
 	 */
-	private boolean isImageFile(String fileName) {
+	private static boolean isImageFile(String fileName) {
 		String lower = fileName.toLowerCase();
 		return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".gif")
 				|| lower.endsWith(".bmp");
