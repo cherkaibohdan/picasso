@@ -68,14 +68,6 @@ public class Reader extends FileCommand<Pixmap> {
 						expressionInput.requestFocusInWindow();
 					}
 					
-					//String lastExpression = null;
-					// Refactoring: Use only 1 Evaluator to evaluate all valid expressions
-					//for (String expression : fileContent) {
-					//	evaluator.setExpression(expression);
-					//	evaluator.execute(target);
-					//	lastExpression = expression;
-					//}
-					
 					// Set the last valid expression in the text field so user can edit if they want
 					if (lastExpression != null && expressionInput != null) {
 						expressionInput.setText(lastExpression);
