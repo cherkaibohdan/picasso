@@ -38,6 +38,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.MINUS] = new MinusToken();
 		tokenList[CharConstants.EQUAL] = new AssignmentToken(); 
 		tokenList[CharConstants.STAR] = new StarToken();
+		tokenList[CharConstants.SLASH] = new SlashToken();
 		tokenList[CharConstants.CARET] = new CaretToken();
 		tokenList[CharConstants.BANG] = new InvertToken();
 		tokenList[CharConstants.MOD] = new ModToken();

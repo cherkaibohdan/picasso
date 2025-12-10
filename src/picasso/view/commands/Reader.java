@@ -8,6 +8,7 @@ import java.util.List;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 import picasso.model.Pixmap;
 import picasso.parser.Tokenizer;
@@ -24,14 +25,17 @@ import picasso.util.FileCommand;
 public class Reader extends FileCommand<Pixmap> {
 	
 	private Evaluator evaluator; // a shared evaluator
+	private JTextField expressionInput;
 
 	/**
-	 * Creates a Reader object with a shared evaluator
+	 * Creates a Reader object with a shared evaluator and text field to update
 	 * @param evaluator the evaluator
+	 * @param expressionInput text field to update last expression imported from file
 	 */
-	public Reader(Evaluator evaluator) {
+	public Reader(Evaluator evaluator, JTextField expressionInput) {
 		super(JFileChooser.OPEN_DIALOG);
 		this.evaluator = evaluator;
+		this.expressionInput = expressionInput;
 	}
 
 	/**
@@ -58,10 +62,17 @@ public class Reader extends FileCommand<Pixmap> {
 						throw new Exception("File contains no valid expressions");
 					}
 					
+					String lastExpression = null;
 					// Refactoring: Use only 1 Evaluator to evaluate all valid expressions
 					for (String expression : fileContent) {
 						evaluator.setExpression(expression);
 						evaluator.execute(target);
+						lastExpression = expression;
+					}
+					
+					// Set the last valid expression in the text field so user can edit if they want
+					if (lastExpression != null && expressionInput != null) {
+						expressionInput.setText(lastExpression);
 					}
 
 				} catch (Exception e) {
@@ -112,7 +123,7 @@ public class Reader extends FileCommand<Pixmap> {
 	 * @param fileName the file name
 	 * @return true if it's an image file, false otherwise
 	 */
-	private boolean isImageFile(String fileName) {
+	private static boolean isImageFile(String fileName) {
 		String lower = fileName.toLowerCase();
 		return lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".gif")
 				|| lower.endsWith(".bmp");

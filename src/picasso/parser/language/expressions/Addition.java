@@ -14,8 +14,8 @@ public class Addition extends BinaryOperator {
 	/**
 	 * Create an addition expression tree that takes as parameters two expressions
 	 * 
-	 * @param expr1 the first (left) expression to addition
-	 * @param expr2 the second (right) expression to addition
+	 * @param expr1 the first (left) expression to add
+	 * @param expr2 the second (right) expression to add
 	 */
 	public Addition(ExpressionTreeNode expr1, ExpressionTreeNode expr2) {
 		super(expr1, expr2);
@@ -33,7 +33,7 @@ public class Addition extends BinaryOperator {
 	public RGBColor evaluate(double x, double y) {
 		RGBColor left = expr1.evaluate(x, y);
 		RGBColor right = expr2.evaluate(x, y);
-		
+
 		double red = left.getRed() + right.getRed();
 		double green = left.getGreen() + right.getGreen();
 		double blue = left.getBlue() + right.getBlue();

@@ -1,6 +1,7 @@
 +=Plus
 -=Minus
 *=Star
+/=Slash
 \==Assignment
 ^=Caret
 \!=Invert
