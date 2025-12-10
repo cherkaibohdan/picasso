@@ -16,7 +16,18 @@ See the specification for Picasso on the course web site.
 ## Extensions
 
 1. Allow users to use the up and down arrows to move through the history of expressions. Users must click on the textbox before being able to use this keyboard function.
-2. Allow users to generate images based on a string
+2. Allow users to generate images based on a string. This extension lets the user type a short keyword rather than writing a full Picasso expression.
+    The keywords will produce the following: 
+        	• rings: creates a ripple pattern that is circular
+        	• checker:  makes a blocky checkerboard
+          • waves: draws horizontal and vertical waves
+    Instructions: 
+  	1. Type one of the keywords 'rings' into the expression bar.
+  	2. Click Evaluate.
+    The keyword is replaced with its math expression, and the image is thus generated.
+3.  
+    
+
 
 ## Running Picasso
 
