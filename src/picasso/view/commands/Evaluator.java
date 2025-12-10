@@ -19,6 +19,7 @@ import picasso.util.Command;
  * @author Sara Sprenkle
  * @author Leon Hoang
  * @author Simon Lopez-Trujillo
+ * @author Philip Kwan
  */
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
@@ -42,6 +43,16 @@ public class Evaluator implements Command<Pixmap> {
 	 */
 	public Evaluator(JTextField expressionInput) {
 		this.expressionInput = expressionInput;
+	}
+	
+	/**
+	 * Sets a new expression for the evaluator (support file Reader)
+	 * @param expression the new expression string
+	 */
+	public void setExpression(String expression) {
+		this.expression = expression;
+		// Clear expressionInput if using JTextField constructor
+		this.expressionInput = null;
 	}
 
 	/**
@@ -87,27 +98,29 @@ public class Evaluator implements Command<Pixmap> {
 		return ((double) value / bounds) * range + DOMAIN_MIN;
 	}
 
-	/**
-	 * 
-	 * A place holder for a more interesting way to build the expression.
+	/** 
+	 * Phil 12/7 
+	 * Everything above's the same.  ^
+	 * my new extension for "generate expressions based on a string"
+	 * The program first checks whether the input is a known keyword.
+	 * If it is, the system swaps the keyword with the associated expression before parsing.
 	 */
-	private ExpressionTreeNode createExpression() {
-		// Note, when you're testing, you can use the ExpressionTreeGenerator to
-		// generate expression trees from strings, or you can create expression
-		// objects directly (as in the commented statement below).
-
-		//String test = "floor(y)";
-		//String test = "x + y";
-
-		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		//Execute now uses expression when evaluating
-		if (expressionInput != null) {
-			expression = expressionInput.getText();
-		}
-		
-		System.out.println(expression);
-		return expTreeGen.makeExpression(expression);
-
-		// return new Multiply( new X(), new Y() );
+	private ExpressionTreeNode createExpression() { //made my edits to this function 
+	    ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
+	    //we first read teh text from GUI input if provided
+	    if (expressionInput !=null) { //can't be null 
+	        expression= expressionInput.getText();
+	    }
+	  
+	    //available options are "rings", "checkers", and "waves" 
+	    String preset=picasso.view.ExpressionLibrary.lookup(expression);//find epression in the ExpressionLibrary I just made. is it a preset keyword?
+	    if (preset!= null) { 
+	    	System.out.println("Preset detected:"+ expression +" "+ preset);  //replace keyword with actual expression
+	        expression = preset;
+	    }
+	    // ---------------------------------------------------------
+	    System.out.println(expression);
+	    return expTreeGen.makeExpression(expression);//returns the resulting expression
 	}
+
 }

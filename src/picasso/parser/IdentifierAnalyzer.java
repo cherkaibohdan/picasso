@@ -26,21 +26,24 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("y", new Y());
 	}
 	
+	/**
+	 * gets an ExpressionTreeNode from the idToExpression map
+	 * @param the assignment variable name
+	 * @return the ExpressionTreeNode for that variable
+	 */
 	public static ExpressionTreeNode getMapExpressionTreeNode(String name) {
 		return idToExpression.get(name);
 	}
 	
 	//prevent excessive access
+	/**
+	 * sets a key/value pair of assignment variable name and associated ExpressionTreeNode in the idToExpression map
+	 * @param assignment variable name
+	 * @param assignment ExpressionTreeNode
+	 */
 	public static void setMapExpressionTreeNode(String name, ExpressionTreeNode expression) {
 		//check that they don't set X or Y
 		idToExpression.put(name, expression);
-	}
-
-	//clears the map
-	public static void clearTheVariables() {
-		idToExpression.clear();
-		idToExpression.put("x", new X());
-		idToExpression.put("y", new Y());
 	}
 	
 	@Override
