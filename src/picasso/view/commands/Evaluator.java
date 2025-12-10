@@ -106,7 +106,7 @@ public class Evaluator implements Command<Pixmap> {
 	 */
 	private ExpressionTreeNode createExpression() { //made my edits to this function 
 	    ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-	    //we first read teh text from GUI input if provided
+	    //we first read the text from GUI input if provided
 	    if (expressionInput !=null) { //can't be null 
 	        expression= expressionInput.getText();
 	    }

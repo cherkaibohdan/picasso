@@ -60,7 +60,7 @@ public class Frame extends JFrame {
 		// Refactor: Create one shared evaluator 
 		Evaluator sharedEvaluator = new Evaluator(expressionInput);
 		canvas.setEvaluator(sharedEvaluator);
-		commands.add("Open", new Reader(sharedEvaluator, expressionInput));
+		commands.add("Open", new Reader(expressionInput));
 
 		// Add key listener for up and down arrow navigation
 		expressionInput.addKeyListener(new KeyAdapter() {
@@ -82,6 +82,14 @@ public class Frame extends JFrame {
 		// Enter key handling -> save to history the user input
 		expressionInput.addActionListener(e -> {
 			String expression = expressionInput.getText();
+			
+			// Check if expression is empty
+			if (expression == null || expression.trim().isEmpty()) {
+				JOptionPane.showMessageDialog(null, "No expression input", 
+					"Error", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			
 			if (expression != null && !expression.trim().isEmpty()) {
 				try {
 					// Creates a ThreadedCommand Object for Evaluate and Enter.
@@ -107,6 +115,12 @@ public class Frame extends JFrame {
 			public void execute(Pixmap target) {
 				// Add to history before evaluating
 				String expression = expressionInput.getText();
+				// Check if expression is empty
+				if (expression == null || expression.trim().isEmpty()) {
+					JOptionPane.showMessageDialog(null, "No expression input", 
+						"Error", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
 				if (expression != null && !expression.trim().isEmpty()) {
 					try {
 						// Creates a ThreadedCommand Object for Evaluate and Enter.
