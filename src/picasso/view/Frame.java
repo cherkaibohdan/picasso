@@ -93,7 +93,7 @@ public class Frame extends JFrame {
 		
 		// Refactor: Create one shared evaluator 
 		Evaluator sharedEvaluator = new Evaluator(expressionInput);
-		commands.add("Open", new Reader(sharedEvaluator));
+		commands.add("Open", new Reader(sharedEvaluator, expressionInput));
 
 		// Evaluate command that adds input to history
 		Command<Pixmap> evaluateCommand = new Command<Pixmap>() {
