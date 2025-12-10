@@ -123,4 +123,13 @@ public class ErrorParsedEvaluatedTests {
 		
 	}
 	
+	@Test
+	public void errorMandelbrotIter() {
+		
+		assertThrows(ParseException.class, () -> {
+			parser.makeExpression("mandelbrot(sin(x))");
+		});
+		
+	}
+	
 }
