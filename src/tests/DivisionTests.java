@@ -2,8 +2,6 @@ package tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -47,8 +45,6 @@ class DivisionTests {
 	@Test 
     public void testMultiplicationEvaluation() {
         Division myTree = new Division(new X(), new Y());
-
-       // assertEquals(new RGBColor(0,0,0), myTree.evaluate(0,0)); //0 *0 = 0    needs to throw an exception
         assertEquals(new RGBColor(0.5,0.5,0.5), myTree.evaluate(0.5,1)); //0.5 / 1 = 0.5
         assertEquals(new RGBColor(-1,-1,-1), myTree.evaluate(-1,1));    //-1/1 = -1
         assertEquals(new RGBColor(-1.25, -1.25, -1.25), myTree.evaluate(-0.5, 0.4)); //fractions
@@ -92,8 +88,8 @@ class DivisionTests {
 	@Test
 	public void testsDivisionByZero() {
         Division myTree = new Division(new X(), new Y());
-        assertThrows(ArithmeticException.class, () -> { myTree.evaluate(0.5, 0); 
-        });
+        assertEquals(new RGBColor(0,0,0), myTree.evaluate(0,0)); //0 / 0 = 0
+        assertEquals(new RGBColor(0,0,0), myTree.evaluate(1,0)); //1 / 0 = 0
 	}
 	
 	@Test

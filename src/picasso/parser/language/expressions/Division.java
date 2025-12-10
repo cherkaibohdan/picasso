@@ -36,7 +36,7 @@ public class Division extends BinaryOperator {
 		RGBColor right = expr2.evaluate(x, y);
 				
 		if (right.getRed() == 0 || right.getGreen() == 0 || right.getBlue() == 0) {
-			throw new ArithmeticException("cannot divide by zero");
+			return new RGBColor(0, 0, 0);
 		}
 		
 		double red = left.getRed() / right.getRed(); 		
