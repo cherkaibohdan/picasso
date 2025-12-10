@@ -60,7 +60,7 @@ public class Frame extends JFrame {
 		// Refactor: Create one shared evaluator 
 		Evaluator sharedEvaluator = new Evaluator(expressionInput);
 		canvas.setEvaluator(sharedEvaluator);
-		commands.add("Open", new Reader(sharedEvaluator));
+		commands.add("Open", new Reader(sharedEvaluator, expressionInput));
 
 		// Add key listener for up and down arrow navigation
 		expressionInput.addKeyListener(new KeyAdapter() {
