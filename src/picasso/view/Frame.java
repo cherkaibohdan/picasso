@@ -22,6 +22,7 @@ import picasso.view.commands.*;
  * @author Robert Duvall (rcd@cs.duke.edu)
  * @author Leon Hoang
  * @author Bohdan Cherkai
+ * @author Rihards Paradnieks
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -30,6 +31,8 @@ public class Frame extends JFrame {
 	private static JTextField expressionInput;
 	// expressionsLibraryDropdown
 	public static JComboBox<String> assignmentsLibraryDropdown;
+	
+	private JLabel statusLabel;
 
 	// Instance variables - history tracking
 	private List<String> expressionHistory;
@@ -37,7 +40,9 @@ public class Frame extends JFrame {
 
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-
+		
+		statusLabel = new JLabel("     Zoom: 100%   x=0.000   y=0.000   Domain: [-1,1] x [-1,1]");
+		
 		// Initialize history array list
 		expressionHistory = new ArrayList<>();
 		historyIndex = -1;
@@ -51,6 +56,11 @@ public class Frame extends JFrame {
 
 		// Handling user input
 		expressionInput = new JTextField(50); // text box is 50 columns wide
+		
+		// Refactor: Create one shared evaluator 
+		Evaluator sharedEvaluator = new Evaluator(expressionInput);
+		canvas.setEvaluator(sharedEvaluator);
+		commands.add("Open", new Reader(sharedEvaluator));
 
 		// Add key listener for up and down arrow navigation
 		expressionInput.addKeyListener(new KeyAdapter() {
@@ -76,7 +86,7 @@ public class Frame extends JFrame {
 				try {
 					// Creates a ThreadedCommand Object for Evaluate and Enter.
 					ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas,
-							new Evaluator(expressionInput));
+							sharedEvaluator);
 
 					// expressionInput.addActionListener(e -> {
 					// Trigger evaluation when pressing Enter
@@ -90,10 +100,7 @@ public class Frame extends JFrame {
 				}
 			}
 		});
-		
-		// Refactor: Create one shared evaluator 
-		Evaluator sharedEvaluator = new Evaluator(expressionInput);
-		commands.add("Open", new Reader(sharedEvaluator));
+
 
 		// Evaluate command that adds input to history
 		Command<Pixmap> evaluateCommand = new Command<Pixmap>() {
@@ -104,7 +111,7 @@ public class Frame extends JFrame {
 					try {
 						// Creates a ThreadedCommand Object for Evaluate and Enter.
 						ThreadedCommand<Pixmap> expressionAction = new ThreadedCommand<Pixmap>(canvas,
-								new Evaluator(expressionInput));
+								sharedEvaluator);
 						expressionAction.execute(canvas.getPixmap());
 						canvas.refresh();
 
@@ -116,9 +123,16 @@ public class Frame extends JFrame {
 				}
 			}
 		};
+		
+		Command<Pixmap> resetZoom = new Command<Pixmap>() {
+			public void execute(Pixmap target) {
+				canvas.resetZoom();
+			}
+		};
 
 		commands.add("Evaluate", evaluateCommand);
 		commands.add("Save", new Writer());
+		commands.add("Reset Zoom", resetZoom);
 
 		// creating the dropDown
 		assignmentsLibraryDropdown = new JComboBox<>();
@@ -141,7 +155,10 @@ public class Frame extends JFrame {
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
 		getContentPane().add(commandPanel, BorderLayout.NORTH);
+		getContentPane().add(statusLabel, BorderLayout.SOUTH);
 		pack();
+		
+		canvas.setStatusLabel(statusLabel);
 	}
 
 	/**
