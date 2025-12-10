@@ -19,22 +19,17 @@ public class MandelbrotAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		tokens.pop();
 		
-		if (tokens.isEmpty()) { // there is no iter count specified -> uses default @ 1000
-			return new Mandelbrot();
+		if (!tokens.isEmpty() && tokens.peek() instanceof NumberToken) { 
+			NumberToken nt = (NumberToken) tokens.pop();
+			double raw = nt.value();
+			
+			int iter = (int) Math.round(raw);
+			
+			return new Mandelbrot(iter);
 		}
 		
-		Token param = tokens.pop();
+		return new Mandelbrot();
 		
-		if (!(param instanceof NumberToken)) {
-			throw new ParseException("Mandlebrot iteration count must be a number, e.g., mandlebrot(200)");
-		}
-		
-		NumberToken nt = (NumberToken) param;
-		double raw = nt.value();
-		
-		int iter = (int) Math.round(raw);
-		
-		return new Mandelbrot(iter);
 	}
 
 }
