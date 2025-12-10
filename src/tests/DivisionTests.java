@@ -12,6 +12,7 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Division;
+import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.X;
@@ -29,11 +30,12 @@ import picasso.parser.tokens.operations.SlashToken;
  */
 class DivisionTests {
 	
+	private static ExpressionTreeGenerator parser;
 	private Tokenizer tokenizer;
 //--=-preliminaries (same as multiplication)
 	@BeforeAll 
 	static void setUpBeforeEachClass() throws Exception {
-		new ExpressionTreeGenerator(); 
+		parser = new ExpressionTreeGenerator(); 
 	}
 	@BeforeEach
 	public void setUp() throws Exception {
@@ -100,6 +102,9 @@ class DivisionTests {
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
 		assertEquals(new SlashToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
+		
+		ExpressionTreeNode e = parser.makeExpression("x/y");
+		assertEquals(new Division(new X(), new Y()), e);
 	}
 	
 }
