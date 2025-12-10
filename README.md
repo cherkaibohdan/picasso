@@ -17,14 +17,13 @@ See the specification for Picasso on the course web site.
 
 1. Allow users to use the up and down arrows to move through the history of expressions. Users must click on the textbox before being able to use this keyboard function.
 2. Allow users to generate images based on a string. This extension lets the user type a short keyword rather than writing a full Picasso expression.
-    These keywords below will produce the following outputs: 
-   `        • rings: creates a ripple pattern that is circular
-        	• checker:  makes a blocky checkerboard
-            • waves: draws horizontal and vertical waves
-3.  
+   These keywords below will produce the following outputs:
+   <ul>
+       <li><strong>rings</strong>: creates a ripple pattern that is circular</li>
+       <li><strong>checker</strong>:  makes a blocky checkerboard</li>
+       <li><strong>waves</strong>: draws horizontal and vertical waves</li>
+   </ul>
     
-
-
 ## Running Picasso
 
 To run Picasso, run `picasso.Main`
