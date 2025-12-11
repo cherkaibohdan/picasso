@@ -38,11 +38,4 @@ public class Exponentiation extends BinaryOperator { //had to change to binary o
 		
 		return new RGBColor(red, green, blue);
 	}
-
-	private double catchNaNOrInf(double component) {
-		if (Double.isNaN(component) || Double.isInfinite(component)) {
-			component = 0.0;
-		}
-		return component;
-	}
 }

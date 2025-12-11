@@ -105,8 +105,6 @@ public class AssignmentAnalyzerTests {
 		String testInput = "a = 1 + x";
 		ExpressionTreeNode result = parser.makeExpression(testInput);
 		ExpressionTreeNode expected = parser.makeExpression("1 + x");
-		System.out.println(result);
-		System.out.println(expected);
 
 		assertEquals(result, expected);
 	}
@@ -190,11 +188,8 @@ public class AssignmentAnalyzerTests {
 		String testInput = "a = 1 + x";
 		parser.makeExpression(testInput);
 		String testInputTwo = "b = a + 1";
-		System.out.println(testInput);
 		ExpressionTreeNode resultTwo = parser.makeExpression(testInputTwo);
 		ExpressionTreeNode expected = parser.makeExpression("1 + x + 1");
-		System.out.println(resultTwo);
-		System.out.println(expected);
 		assertEquals(resultTwo, expected);
 	}
 
@@ -202,11 +197,6 @@ public class AssignmentAnalyzerTests {
 	@Test
 	public void testWhenXIsTheName() {
 		String testInput = "x = 1";
-
-		try {
-			parser.makeExpression(testInput);
-		} catch (Exception e) {
-		}
 
 		assertThrows(ParseException.class, () -> {
 			parser.makeExpression(testInput);

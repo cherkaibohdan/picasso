@@ -89,12 +89,11 @@ class ModuloTests {
 	public void testModuloByZero() {
 		Modulo myTree = new Modulo(new X(), new Y());
 		
-		// x % 0 = NaN
+		// x % 0 = NaN -> should return 0
 		RGBColor result = myTree.evaluate(1, 0);
 		
-		assertTrue(Double.isNaN(result.getRed()));
-		assertTrue(Double.isNaN(result.getGreen()));
-		assertTrue(Double.isNaN(result.getBlue()));
+		assertEquals(new RGBColor(0,0,0), result);
+		
 	}
 	
 	@Test
