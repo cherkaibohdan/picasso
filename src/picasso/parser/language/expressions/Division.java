@@ -34,14 +34,10 @@ public class Division extends BinaryOperator {
 		
 		RGBColor left = expr1.evaluate(x, y);
 		RGBColor right = expr2.evaluate(x, y);
-				
-		if (right.getRed() == 0 || right.getGreen() == 0 || right.getBlue() == 0) {
-			return new RGBColor(0, 0, 0);
-		}
 		
-		double red = left.getRed() / right.getRed(); 		
-		double green = left.getGreen() / right.getGreen();
-		double blue = left.getBlue() / right.getBlue();
+		double red = catchNaNOrInf(left.getRed() / right.getRed()); 		
+		double green = catchNaNOrInf(left.getGreen() / right.getGreen());
+		double blue = catchNaNOrInf(left.getBlue() / right.getBlue());
 		return new RGBColor(red, green, blue);
 	}
 }

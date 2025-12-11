@@ -30,9 +30,9 @@ public class Modulo extends BinaryOperator {
 		RGBColor left  = expr1.evaluate(x, y);
 		RGBColor right = expr2.evaluate(x,y);
 		
-		double red = left.getRed() % right.getRed(); 
-		double green = left.getGreen() % right.getGreen();  
-		double blue = left.getBlue() % right.getBlue(); 
+		double red = catchNaNOrInf(left.getRed() % right.getRed()); 
+		double green = catchNaNOrInf(left.getGreen() % right.getGreen());  
+		double blue = catchNaNOrInf(left.getBlue() % right.getBlue()); 
 		return new RGBColor(red, green, blue);
 	}
 

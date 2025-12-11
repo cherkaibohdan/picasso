@@ -67,4 +67,10 @@ public abstract class BinaryOperator extends ExpressionTreeNode {
 		return true;
 	}
 
+	static double catchNaNOrInf(double component) {
+		if (Double.isNaN(component) || Double.isInfinite(component)) {
+			component = 0.0;
+		}
+		return component;
+	}
 }
