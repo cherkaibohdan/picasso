@@ -6,6 +6,7 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents a Random function in the Picasso language.
+ * 
  * Generates a random function - returning the same color everywhere on the domain each time it is called
  * 
  * @author Rihards Paradnieks

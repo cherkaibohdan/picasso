@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * creates a tan unary function using the picasso library
+ * Represents the tangent unary function in the Picasso language.
  * 
  * @author Bohdan Cherkai
  */

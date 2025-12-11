@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents Division in the Picasso language. Went off of multiplication code
+ * Represents division in the Picasso language.
  * 
  * @author Bohdan Cherkai
  * 

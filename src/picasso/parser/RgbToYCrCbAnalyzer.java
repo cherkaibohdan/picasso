@@ -3,7 +3,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.RgbToYCrCb;
 
 /**
- * Handle parsing the rgbToYCrCb function
+ * Handles parsing the rgbToYCrCb function
  * 
  * @author Leon Hoang
  */

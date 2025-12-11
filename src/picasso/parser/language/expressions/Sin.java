@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Create a sin unary function
+ * Represents the sine unary function in the Picasso Language. 
  * 
  * @author Leon Hoang
  */

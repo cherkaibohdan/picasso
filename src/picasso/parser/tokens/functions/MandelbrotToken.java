@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the mandelbrot fractal token
+ * Represents the mandelbrot set fractal token
  * 
  * @author Rihards Paradnieks
  * 

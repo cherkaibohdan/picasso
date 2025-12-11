@@ -4,11 +4,9 @@ import picasso.model.ImprovedNoise;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents PerlinColor in the Picasso language.
+ * Represents PerlinColor function in the Picasso language.
  * 
  * @author Rihards Paradnieks
- * 
- * 
  */
 public class PerlinColor extends PerlinFunction {
 	

@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents exponentiation using ^ from the Picasso Library: left ^ right
+ * Represents exponentiation in the Picasso language.
  * If exponentiation produces any component either NaN or Inf, we return the component as 0.0
  * 
  * @author Philip Kwan

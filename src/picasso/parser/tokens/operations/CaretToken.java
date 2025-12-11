@@ -4,7 +4,7 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the Caret sign token
+ * Represents the Caret (exponentiation) sign token
  *  
  * @author Philip Kwan
  */

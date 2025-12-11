@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the absolute value function token
+ * Represents the clamp function token
  * 
  * @author Simon Lopez-Trujillo
  */

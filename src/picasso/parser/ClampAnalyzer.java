@@ -4,7 +4,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Clamp;
 
 /**
- * Handles parsing the ceiling function.
+ * Handles parsing the clamp function.
  * 
  * @author Sara Sprenkle
  * @author Simon Lopez-Trujillo

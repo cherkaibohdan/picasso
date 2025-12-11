@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Log function token
+ * Represents the log function token
  * 
  * @author Leon Hoang
  */
