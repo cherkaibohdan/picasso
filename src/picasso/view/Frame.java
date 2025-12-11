@@ -182,6 +182,10 @@ public class Frame extends JFrame {
 	 * 
 	 */
 	public static void updateTheDropDown() {
+		//because updateTheDropDown gets called in line 48 of AssignmentAnalyzer, the tests would not run because expressionInput is not up yet (it's null) when the tests are running
+		if (expressionInput == null) {
+			return;
+		}
 		String inputString = expressionInput.getText();
 		// Collapse multiple whitespaces into a single space
 		String entry = inputString.replaceAll("\\s+", " ");
