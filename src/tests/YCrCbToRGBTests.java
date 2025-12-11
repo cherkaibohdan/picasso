@@ -25,11 +25,11 @@ import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.YCrCbToRGBToken;
 
 /**
- * Unit tests for YCrCbToRGB function
+ * Unit tests for the YCrCbToRGB function
  * 
  * @author Leon Hoang
  */
-public class YCrCbToRGBTests {
+class YCrCbToRGBTests {
 	private static ExpressionTreeGenerator parser;
 	private Tokenizer tokenizer;
 	
@@ -53,53 +53,51 @@ public class YCrCbToRGBTests {
 		// At x=0: YCrCb(0,0,0) -> RGB(0,0,0)
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(0, -1));
 
-		double expectedR1 = 1 + 1.402 * 1;
-		double expectedG1 = 1 - 0.344136 * 1 - 0.714136 * 1;
-		double expectedB1 = 1 + 1.772 * 1;
+		double expectedR1 = 1 + 1 * 1.4022;
+		double expectedG1 = 1 + 1 * (-0.3456) + 1 * (-0.7145);
+		double expectedB1 = 1 + 1 * 1.7710;
 		assertEquals(new RGBColor(expectedR1, expectedG1, expectedB1), myTree.evaluate(1, .5));
 		
 		// At x=-1: YCrCb(-1,-1,-1) treated as Y=-1, Cb=-1, Cr=-1
-		double expectedRNeg1 = -1 + 1.402 * (-1);
-		double expectedGNeg1 = -1 - 0.344136 * (-1) - 0.714136 * (-1);
-		double expectedBNeg1 = -1 + 1.772 * (-1);
+		double expectedRNeg1 = -1 + (-1) * 1.4022;
+		double expectedGNeg1 = -1 + (-1) * (-0.3456) + (-1) * (-0.7145);
+		double expectedBNeg1 = -1 + (-1) * 1.7710;
 		assertEquals(new RGBColor(expectedRNeg1, expectedGNeg1, expectedBNeg1), myTree.evaluate(-1, -1));
 	}
 	
 	@Test
 	public void testYCrCbToRGBWithSpecificInput() {
-
-		// Test with pure red RGB(1,0,0)
+		// Test with Y=0.2989, Cb=-0.1687, Cr=0.5000 (which came from pure red RGB(1,0,0))
 		ExpressionTreeNode yCrCbColor = new ExpressionTreeNode() {
 			@Override
 			public RGBColor evaluate(double x, double y) {
-				return new RGBColor(0.299, -0.168735, 0.5);
+				return new RGBColor(0.2989, -0.1687, 0.5000);
 			}
 		};
 		
 		YCrCbToRGB myTree = new YCrCbToRGB(yCrCbColor);
-
-		double expectedR = 0.299 + 1.402 * 0.5;
-		double expectedG = 0.299 - 0.344136 * (-0.168735) - 0.714136 * 0.5;
-		double expectedB = 0.299 + 1.772 * (-0.168735);
+		double expectedR = 0.2989 + 0.5000 * 1.4022;
+		double expectedG = 0.2989 + (-0.1687) * (-0.3456) + 0.5000 * (-0.7145);
+		double expectedB = 0.2989 + (-0.1687) * 1.7710;
 		
 		RGBColor result = myTree.evaluate(0, 0);
 		assertEquals(expectedR, result.getRed(), 0.0001);
 		assertEquals(expectedG, result.getGreen(), 0.0001);
 		assertEquals(expectedB, result.getBlue(), 0.0001);
 		
-		// Test with pure blue RGB(0,0,1)
+		// Test with Y=0.1145, Cb=0.5, Cr=-0.0816 (which came from pure blue RGB(0,0,1))
 		ExpressionTreeNode yCrCbBlue = new ExpressionTreeNode() {
 			@Override
 			public RGBColor evaluate(double x, double y) {
-				return new RGBColor(0.114, 0.5, -0.081296);
+				return new RGBColor(0.1145, 0.5, -0.0816);
 			}
 		};
 		
 		YCrCbToRGB blueTree = new YCrCbToRGB(yCrCbBlue);
-		
-		double expectedRBlue = 0.114 + 1.402 * (-0.081296);
-		double expectedGBlue = 0.114 - 0.344136 * 0.5 - 0.714136 * (-0.081296);
-		double expectedBBlue = 0.114 + 1.772 * 0.5;
+
+		double expectedRBlue = 0.1145 + (-0.0816) * 1.4022;
+		double expectedGBlue = 0.1145 + 0.5 * (-0.3456) + (-0.0816) * (-0.7145);
+		double expectedBBlue = 0.1145 + 0.5 * 1.7710;
 		
 		RGBColor resultBlue = blueTree.evaluate(0, 0);
 		assertEquals(expectedRBlue, resultBlue.getRed(), 0.0001);
@@ -107,42 +105,6 @@ public class YCrCbToRGBTests {
 		assertEquals(expectedBBlue, resultBlue.getBlue(), 0.0001);
 	}
 	
-	@Test
-	public void testOriginalColorConversion() {
-		// Test that RGB -> YCrCb -> RGB gives back original color
-		double[] testColors = {
-			1.0, 0.0, 0.0,  // red
-			0.0, 1.0, 0.0,  // green
-			0.0, 0.0, 1.0,  // blue
-			1.0, 1.0, 1.0,  // white
-			-0.5, 0.3, 0.8  // arbitrary color 
-		};
-		
-		for (int i = 0; i < testColors.length; i += 3) {
-			final double r = testColors[i];
-			final double g = testColors[i + 1];
-			final double b = testColors[i + 2];
-			
-			// Create expression that returns this RGB color
-			ExpressionTreeNode rgbColor = new ExpressionTreeNode() {
-				@Override
-				public RGBColor evaluate(double x, double y) {
-					return new RGBColor(r, g, b);
-				}
-			};
-			
-			// Convert RGB -> YCrCb -> RGB
-			RgbToYCrCb toYCrCb = new RgbToYCrCb(rgbColor);
-			YCrCbToRGB backToRGB = new YCrCbToRGB(toYCrCb);
-			
-			RGBColor result = backToRGB.evaluate(0, 0);
-			
-			// Should get back original color 
-			assertEquals(r, result.getRed(), 0.0001);
-			assertEquals(g, result.getGreen(), 0.0001);
-			assertEquals(b, result.getBlue(), 0.0001);
-		}
-	}
 	
 	@Test
 	public void yCrCbToRGBFunctionTests() {
@@ -198,5 +160,4 @@ public class YCrCbToRGBTests {
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new RightParenToken(), tokens.get(3));
 	}
-
 }

@@ -24,7 +24,7 @@ import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.RgbToYCrCbToken;
 
 /**
- * Unit tests for the RgbToYCrCb unary function
+ * Unit tests for the rgbToYCrCb function
  * 
  * @author Leon Hoang
  */
@@ -48,33 +48,50 @@ class RgbToYCrCbTests {
 	@Test
 	public void testRgbToYCrCbEvaluation() {
 		RgbToYCrCb myTree = new RgbToYCrCb(new X());
-
+		
 		// At x=0: RGB(0,0,0) -> Y=0, Cb=0, Cr=0
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(0, -1));
+
+		double y1 = 1 * 0.2989 + 1 * 0.5866 + 1 * 0.1145;
+		double cb1 = 1 * (-0.1687) + 1 * (-0.3312) + 1 * 0.5;
+		double cr1 = 1 * 0.5000 + 1 * (-0.4183) + 1 * (-0.0816);
+		RGBColor result1 = myTree.evaluate(1, .5);
+		assertEquals(y1, result1.getRed(), 0.0001);
+		assertEquals(cb1, result1.getGreen(), 0.0001);
+		assertEquals(cr1, result1.getBlue(), 0.0001);
 		
-		// At x=1: RGB(1,1,1) -> Y=1, Cb=0, Cr=0
-		double y1 = 0.299 * 1 + 0.587 * 1 + 0.114 * 1; // = 1
-		assertEquals(new RGBColor(y1, 0, 0), myTree.evaluate(1, .5));
+		// At x=-1: RGB(-1,-1,-1)
+		double yNeg1 = -1 * 0.2989 + -1 * 0.5866 + -1 * 0.1145;
+		double cbNeg1 = -1 * (-0.1687) + -1 * (-0.3312) + -1 * 0.5;
+		double crNeg1 = -1 * 0.5000 + -1 * (-0.4183) + -1 * (-0.0816);
+		RGBColor resultNeg1 = myTree.evaluate(-1, -1);
+		assertEquals(yNeg1, resultNeg1.getRed(), 0.0001);
+		assertEquals(cbNeg1, resultNeg1.getGreen(), 0.0001);
+		assertEquals(crNeg1, resultNeg1.getBlue(), 0.0001);
 		
-		// At x=-1: RGB(-1,-1,-1) -> Y=-1, Cb=0, Cr=0
-		double yNeg1 = 0.299 * (-1) + 0.587 * (-1) + 0.114 * (-1); // = -1
-		assertEquals(new RGBColor(yNeg1, 0, 0), myTree.evaluate(-1, -1));
-		
-		// Test with different x values 
+		// Test with different x values (all grayscale)
 		double[] tests = {-1, -.5, 0, .5, 1};
 		for (double testVal : tests) {
-			double expectedY = 0.299 * testVal + 0.587 * testVal + 0.114 * testVal;
-
-			assertEquals(new RGBColor(expectedY, 0, 0),
-					myTree.evaluate(testVal, -.7));
-			assertEquals(new RGBColor(expectedY, 0, 0),
-					myTree.evaluate(testVal, testVal));	
+			double expectedY = testVal * 0.2989 + testVal * 0.5866 + testVal * 0.1145;
+			double expectedCb = testVal * (-0.1687) + testVal * (-0.3312) + testVal * 0.5;
+			double expectedCr = testVal * 0.5000 + testVal * (-0.4183) + testVal * (-0.0816);
+			
+			RGBColor result = myTree.evaluate(testVal, -.7);
+			assertEquals(expectedY, result.getRed(), 0.0001);
+			assertEquals(expectedCb, result.getGreen(), 0.0001);
+			assertEquals(expectedCr, result.getBlue(), 0.0001);
+			
+			result = myTree.evaluate(testVal, testVal);
+			assertEquals(expectedY, result.getRed(), 0.0001);
+			assertEquals(expectedCb, result.getGreen(), 0.0001);
+			assertEquals(expectedCr, result.getBlue(), 0.0001);
 		}
 	}
 	
 	@Test
 	public void testRGBToYCrCbWithColorInput() {
-		// Test with pure red: RGB(1, 0, 0)
+
+		// We'll test with pure red: RGB(1, 0, 0)
 		ExpressionTreeNode redColor = new ExpressionTreeNode() {
 			@Override
 			public RGBColor evaluate(double x, double y) {
@@ -84,10 +101,9 @@ class RgbToYCrCbTests {
 		
 		RgbToYCrCb myTree = new RgbToYCrCb(redColor);
 
-		double expectedY = 0.299;
-		double expectedCb = (0 - expectedY) / 1.772;
-		double expectedCr = (1 - expectedY) / 1.402;
-		
+		double expectedY = 1 * 0.2989 + 0 * 0.5866 + 0 * 0.1145;
+		double expectedCb = 1 * (-0.1687) + 0 * (-0.3312) + 0 * 0.5;
+		double expectedCr = 1 * 0.5000 + 0 * (-0.4183) + 0 * (-0.0816);
 		RGBColor result = myTree.evaluate(0, 0);
 		assertEquals(expectedY, result.getRed(), 0.0001);
 		assertEquals(expectedCb, result.getGreen(), 0.0001);
@@ -102,11 +118,9 @@ class RgbToYCrCbTests {
 		};
 		
 		RgbToYCrCb blueTree = new RgbToYCrCb(blueColor);
-		
-		double expectedYBlue = 0.114;
-		double expectedCbBlue = (1 - expectedYBlue) / 1.772;
-		double expectedCrBlue = (0 - expectedYBlue) / 1.402;
-		
+		double expectedYBlue = 0 * 0.2989 + 0 * 0.5866 + 1 * 0.1145;
+		double expectedCbBlue = 0 * (-0.1687) + 0 * (-0.3312) + 1 * 0.5;
+		double expectedCrBlue = 0 * 0.5000 + 0 * (-0.4183) + 1 * (-0.0816);
 		RGBColor resultBlue = blueTree.evaluate(0, 0);
 		assertEquals(expectedYBlue, resultBlue.getRed(), 0.0001);
 		assertEquals(expectedCbBlue, resultBlue.getGreen(), 0.0001);
