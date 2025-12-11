@@ -81,7 +81,7 @@ This was implemented to help the user orient in the window:
 - To go back to original domain, click `Reset Zoom` button. Refer back to Extension 4.
 
 ## Extension 6: AssignmentsLibrary Dropdown
-Added a button allowing the user to select an assignment from the Assignment library.
+Added a button allowing the user to select an expression from the Assignment library.
 The library is updated every time the user evaluates an assignment
     
 ## Running Picasso
