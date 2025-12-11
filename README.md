@@ -60,7 +60,7 @@ At each zoom action, the evaluator uses the current expression in the expression
 
 **Example at 1,638,400%** for a default `mandelbrot()`:
 
-![MandelbrotZoomed](/images/mandelbrot1000_1638400%zoom.jpg)
+![MandelbrotZoomed](/images/mandelbrot1000_1638400zoom.jpg)
 
 
 ## Extension 5: Status Bar at the bottom of the window
