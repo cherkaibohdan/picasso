@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Creates an exp unary function using the picasso library
+ * Represents the exponential function in the Picasso language.
  * 
  * @author Leon Hoang
  */

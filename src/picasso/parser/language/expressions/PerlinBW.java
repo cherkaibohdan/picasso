@@ -4,11 +4,9 @@ import picasso.model.ImprovedNoise;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents PerlinBW in the Picasso language.
+ * Represents PerlinBW function in the Picasso language.
  * 
  * @author Rihards Paradnieks
- * 
- * 
  */
 public class PerlinBW extends PerlinFunction {
 	

@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Creates an arc tangent function using the picasso library
+ * Represents the arc tangent function in the Picasso language.
  * 
  * @author Leon Hoang
  */

@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Create a cos unary function using the picasso libarary
+ * Represents a cosine function in the Picasso language.
  * 
  * @author Philip Kwan
  */

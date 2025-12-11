@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Token for the arc tangent function
+ * Represents the arc tangent function token
  * 
  * @author Leon Hoang
  */

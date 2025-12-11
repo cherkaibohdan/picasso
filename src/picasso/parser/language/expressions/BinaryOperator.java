@@ -5,8 +5,6 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents a binary operator that takes two expressions. 
  * 
- * UnaryFunction used as a reference - only updated logic to take 2 parameters (expressions).
- * 
  * @author Rihards Paradnieks
  *
  */

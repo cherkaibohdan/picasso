@@ -1,7 +1,6 @@
 package picasso.parser.tokens.functions;
-//same as Cos, but replaced with Tan
 /**
- * tangent Function token
+ * Represents the tangent Function token
  * 
  * @author Bohdan Cherkai
  */

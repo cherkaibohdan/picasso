@@ -4,27 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents the Mandelbrot fractal as a Picasso expression.
+ * 
  * Can be called using: mandelbrot() <- uses default 1000 iterations or
  * mandelbrot(int iterations) <- if double is passed in, it gets rounded and the rounded integer used for iterations.
- * 
- * The implementation follows closely implementing wikipedia's pseudocode
- * found here: https://en.wikipedia.org/wiki/Mandelbrot_set, Computer drawings sections
- * 
- * for each pixel (Px, Py) on the screen do
- *   x0 := scaled x coordinate of pixel (scaled to lie in the Mandelbrot X scale (-2.00, 0.47))
- *   y0 := scaled y coordinate of pixel (scaled to lie in the Mandelbrot Y scale (-1.12, 1.12))
- *   x := 0.0
- *   y := 0.0
- *   iteration := 0
- *   max_iteration := 1000
- *   while (x^2 + y^2 ≤ 2^2 AND iteration < max_iteration) do
- *       xtemp := x^2 - y^2 + x0
- *       y := 2*x*y + y0
- *       x := xtemp
- *       iteration := iteration + 1
- *
- *   color := palette[iteration]
- *   plot(Px, Py, color)
  * 
  * @author Rihards Paradnieks
  */
@@ -49,7 +31,27 @@ public class Mandelbrot extends ExpressionTreeNode {
 		this.iter = iter;
 	}
 	
-
+	
+	/** 
+	 * Evaluate method - The implementation follows closely implementing wikipedia's pseudocode
+	 * found here: https://en.wikipedia.org/wiki/Mandelbrot_set, Computer drawings sections
+	 * 
+	 * for each pixel (Px, Py) on the screen do
+	 *   x0 := scaled x coordinate of pixel (scaled to lie in the Mandelbrot X scale (-2.00, 0.47))
+	 *   y0 := scaled y coordinate of pixel (scaled to lie in the Mandelbrot Y scale (-1.12, 1.12))
+	 *   x := 0.0
+	 *   y := 0.0
+	 *   iteration := 0
+	 *   max_iteration := 1000
+	 *   while (x^2 + y^2 ≤ 2^2 AND iteration < max_iteration) do
+	 *       xtemp := x^2 - y^2 + x0
+	 *       y := 2*x*y + y0
+	 *       x := xtemp
+	 *       iteration := iteration + 1
+	 *
+	 *   color := palette[iteration]
+	 *   plot(Px, Py, color)
+	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
 		

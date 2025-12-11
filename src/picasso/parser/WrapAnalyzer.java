@@ -4,7 +4,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Wrap;
 
 /**
- * Handles parsing the ceiling function.
+ * Handles parsing the wrap function.
  * 
  * @author Simon Lopez-Trujillo
  * 

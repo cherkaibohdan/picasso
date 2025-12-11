@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents an abstract class for the perlin multi argument functions. 
+ * Represents an abstract class for the Perlin multi argument functions. 
  * 
  * 
  * @author Rihards Paradnieks

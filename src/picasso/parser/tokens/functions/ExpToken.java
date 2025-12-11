@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * exponential token
+ * Represents the exponential function token
  * 
  * @author Leon Hoang
  */

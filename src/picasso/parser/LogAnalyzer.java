@@ -3,7 +3,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Log;
 
 /**
- * Handle parsing the log function
+ * Handles parsing the log function
  * 
  * @author Leon Hoang
  */

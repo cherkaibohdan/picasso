@@ -4,9 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the Slash sign token
- *  * @author Bohdan Cherkai
-
+ * Represents the Slash (division) sign token
+ * 
+ * @author Bohdan Cherkai
  */
 public class SlashToken extends CharToken implements OperationInterface {
 	public SlashToken() {

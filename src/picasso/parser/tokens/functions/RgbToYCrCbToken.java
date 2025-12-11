@@ -1,7 +1,7 @@
 package picasso.parser.tokens.functions;
 
 /**
- * RGBtoYCrCb function token
+ * Represents the RGBtoYCrCb function token
  * 
  * @author Leon Hoang
  */

@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Create a unary function converting RGB to YCrCb
+ * Represents the RgbToYCrCb function in the Picasso language.
  * 
  * @author Leon Hoang
  */

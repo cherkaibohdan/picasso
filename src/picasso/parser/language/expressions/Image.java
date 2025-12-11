@@ -9,7 +9,7 @@ import picasso.parser.ParseException;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * This class is fully implemented from using Pixmap code, except for a evaluate method. 
+ * Represents an image in the Picasso language.
  * 
  * Based on FAQ: "Check out Pixmap for its code related to images. (You don't need to use a Pixmap object itself, 
  * necessarily, because that's more than what you need; just copy and adapt the relevant parts in your code.)"

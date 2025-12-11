@@ -2,7 +2,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Create a log unary function using the picasso library
+ * Represents the log unary function in the Picasso language.
  * 
  * @author Leon Hoang
  */

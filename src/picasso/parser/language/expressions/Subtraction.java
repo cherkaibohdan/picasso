@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents subtraction in the Picasso language. Went off of rihard's code 
+ * Represents subtraction in the Picasso language
  * 
  * @author Philip Kwan
  * @author Rihards Paradnieks

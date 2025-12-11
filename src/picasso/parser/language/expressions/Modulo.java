@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents modulo using % from picasso library: left % right
+ * Represents modulo operation in the Picasso language.
  * 
  * @author Leon Hoang
  */
