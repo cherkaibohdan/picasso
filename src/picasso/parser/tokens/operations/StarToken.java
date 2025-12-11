@@ -5,11 +5,10 @@ import picasso.parser.tokens.chars.CharToken;
 
 /**
  * Represents the Star sign token
- *  * @author Philip Kwan
-
+ * 
+ * @author Philip Kwan
  */
 public class StarToken extends CharToken implements OperationInterface {
-	final int STAR_PRECEDENCE = 2;
 	
 	public StarToken() {
 		super(CharConstants.STAR);
@@ -17,6 +16,6 @@ public class StarToken extends CharToken implements OperationInterface {
 	
 	@Override
 	public int getPrecedence() {
-		return STAR_PRECEDENCE;
+		return MULTIPLICATIVE_OPERATOR_PRECEDENCE;
 	}
 }

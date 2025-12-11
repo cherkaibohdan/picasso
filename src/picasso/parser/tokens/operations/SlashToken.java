@@ -9,14 +9,12 @@ import picasso.parser.tokens.chars.CharToken;
 
  */
 public class SlashToken extends CharToken implements OperationInterface {
-	final int SLASH_PRECEDENCE = 2;
-	
 	public SlashToken() {
 		super(CharConstants.SLASH);
 	}
 	
 	@Override
 	public int getPrecedence() {
-		return SLASH_PRECEDENCE;
+		return MULTIPLICATIVE_OPERATOR_PRECEDENCE;
 	}
 }
