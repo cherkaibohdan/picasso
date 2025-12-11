@@ -9,7 +9,6 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Rihards Paradnieks
  */
 public class MinusToken extends CharToken implements OperationInterface {
-	final int MINUS_PRECEDENCE = 1;
 	
 	public MinusToken() {
 		super(CharConstants.MINUS);
@@ -17,6 +16,6 @@ public class MinusToken extends CharToken implements OperationInterface {
 	
 	@Override
 	public int getPrecedence() {
-		return MINUS_PRECEDENCE;
+		return ADD_OR_SUBTRACT_PRECEDENCE;
 	}
 }

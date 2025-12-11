@@ -9,7 +9,6 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Leon Hoang
  */
 public class ModToken extends CharToken implements OperationInterface {
-	final int MOD_PRECEDENCE = 2;
 	
 	public ModToken() {
 		super(CharConstants.MOD);
@@ -17,7 +16,7 @@ public class ModToken extends CharToken implements OperationInterface {
 
 	@Override
 	public int getPrecedence() {
-		return MOD_PRECEDENCE;
+		return MULTIPLICATIVE_OPERATOR_PRECEDENCE;
 	}
 
 }

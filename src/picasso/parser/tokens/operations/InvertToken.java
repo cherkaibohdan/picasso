@@ -9,7 +9,6 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Rihards Paradnieks
  */
 public class InvertToken extends CharToken implements OperationInterface {
-	final int INVERT_PRECEDENCE = 4;
 	
 	public InvertToken() {
 		super(CharConstants.BANG);
