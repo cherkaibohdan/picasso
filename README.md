@@ -79,6 +79,10 @@ This was implemented to help the user orient in the window:
 - If the image looks weird and not as expected, look at the domain you are working in; it might be that you have zoomed in.
 - You can always see exactly where you are.
 - To go back to original domain, click `Reset Zoom` button. Refer back to Extension 4.
+
+## Extension 6: AssignmentsLibrary Dropdown
+Added a button allowing the user to select an assignment from the Assignment library.
+The library is updated every time the user evaluates an assignment
     
 ## Running Picasso
 
