@@ -25,15 +25,10 @@ public class RgbToYCrCb extends UnaryFunction {
 	@Override
 	public RGBColor evaluate(double x, double y) {
 		RGBColor result = param.evaluate(x, y);
-		double red = result.getRed();
-		double green = result.getGreen();
-		double blue = result.getBlue();
-		
-		double Y = 0.299 * red + 0.587 * green + 0.114 * blue;
-		double Cr = (red - Y) / 1.402;
-		double Cb = (blue - Y) / 1.772;
-		
-		return new RGBColor(Y, Cb, Cr);
+		double red = result.getRed() * 0.2989 + result.getGreen() * 0.5866 + result.getBlue() * 0.1145;
+		double green = result.getRed() * -0.1687 + result.getGreen() * -0.3312 + result.getBlue() * 0.5;
+		double blue = result.getRed() * 0.5000 + result.getGreen() * -0.4183 + result.getBlue() * -0.0816;
+		return new RGBColor(red, green, blue);
 	}
 
 }
