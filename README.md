@@ -15,7 +15,7 @@ See the specification for Picasso on the course web site.
 
 ## Extension 1: Move through history using up and down arrow keys
 
-Allow users to use the up and down arrows to move through the history of expressions. Users must click on the textbox before being able to use this keyboard function.
+Allow users to use the up and down arrows to move through the history of expressions.
 
 
 ## Extension 2: Allow users to generate images based on selected set of string
