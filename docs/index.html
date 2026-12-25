@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Draw with math in Picasso. Edit an expression, explore a fractal and download your image right in the browser.">
+  <title>Picasso · Generative art studio</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="js/studio.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <img src="mark.svg" width="38" height="38" alt="">
+      <h1>Picasso</h1>
+      <span class="subtitle">Generative art studio</span>
+      <a class="source" href="https://github.com/cherkaibohdan/picasso" target="_blank" rel="noopener" aria-label="Source on GitHub">
+        <svg viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><span>Source</span>
+      </a>
+      <button id="save" class="subtle" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save PNG
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="stage" aria-label="Rendered artwork">
+      <div class="picture">
+        <canvas id="art" width="1024" height="1024" tabindex="0" role="button" aria-label="Click a point to zoom in, or press Enter to zoom in at the center"></canvas>
+        <div class="zoom">
+          <button id="out" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <output id="scale">100%</output>
+          <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="reset" aria-label="Reset zoom" title="Reset zoom" disabled><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+        </div>
+        <span id="busy" hidden>Rendering…</span>
+      </div>
+      <div class="caption">
+        <svg viewBox="0 0 24 24"><path d="m5 4 14 7-6 2-2 6zM14 14l5 5"/></svg>
+        <span id="hint">Click the image to zoom in</span>
+        <span id="coords">1024 × 1024</span>
+      </div>
+    </section>
+    <section class="tools" aria-label="Studio controls">
+      <div class="row">
+        <h2>Presets</h2>
+        <button id="shuffle" class="link">
+          <svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.7 5-4m4-5c1.4-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle
+        </button>
+      </div>
+      <div id="presets"></div>
+      <div id="adjust">
+        <div class="row">
+          <label for="amount" id="parameter">Spacing</label>
+          <output id="value" for="amount"></output>
+        </div>
+        <input type="range" id="amount" min="10" max="90" step="1" value="44">
+      </div>
+      <div class="row expression">
+        <h2><label for="code">Expression</label></h2>
+        <button id="guide" class="link">
+          <svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>Syntax guide
+        </button>
+      </div>
+      <div class="editor">
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="code" wrap="soft" maxlength="1500" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="Try sin(x / 0.1) + cos(y / 0.1)" aria-describedby="feedback"></textarea>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <div class="select subtle">
+          <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></svg>History
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="history" aria-label="Recall an assignment or recent expression">
+            <option value="" disabled selected>Recall a formula</option>
+          </select>
+        </div>
+        <button id="run" class="primary">
+          <svg viewBox="0 0 24 24" class="play"><path d="M6 4v16l14-8Z"/></svg>Render
+          <kbd id="shortcut">Ctrl ↵</kbd>
+        </button>
+      </div>
+    </section>
+  </main>
+  <dialog id="help" aria-labelledby="guide-title">
+    <div class="row">
+      <h2 id="guide-title">Syntax guide</h2>
+      <form method="dialog"><button aria-label="Close guide" class="subtle"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </div>
+    <p>Each pixel has an <code>x</code> and a <code>y</code> from −1 to 1. The last line sets its color. Use one expression per line.</p>
+    <h3>Color</h3>
+    <p>A single number gives a shade of gray. Use <code>[red, green, blue]</code> to control the channels separately. Each ranges from −1 (off) to 1 (full).</p>
+    <h3>Variables</h3>
+    <p>Give an expression a name and reuse it. History keeps assignments and recent formulas while this page is open.</p>
+    <pre>r = x*x + y*y
+cos(r / 0.04 + [0,1,0]) * [1,0.6,-1]</pre>
+    <h3>Operators and functions</h3>
+    <p><code>+ - * / ^ % !</code> for arithmetic and inversion.</p>
+    <p><code>sin, cos, tan, atan, log, exp, abs, floor, ceil, clamp, wrap, random(), rgbToYCrCb, yCrCbToRGB</code></p>
+    <p>Try <code>perlinColor(x,y)</code>, <code>perlinBW(x,y)</code> or <code>mandelbrot(80)</code>. The fractal takes 1 to 1,000 iterations. Click the image to explore a detail.</p>
+    <p>This browser edition uses JavaScript. The <a href="https://github.com/cherkaibohdan/picasso#run-locally" target="_blank" rel="noopener">Java desktop app</a> also supports image inputs and expression files.</p>
+  </dialog>
+  <noscript>Enable JavaScript to render images in Picasso.</noscript>
+</body>
+</html>
