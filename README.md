@@ -4,7 +4,7 @@
 
 Picasso is a Java desktop app that turns mathematical expressions into images. Write a formula for the color at `(x, y)`, then zoom into the result to explore it at a finer scale.
 
-The browser demo runs in JavaScript. Choose a preset, adjust the slider or edit the formula, then click the image to zoom in. The Java app also supports image inputs and expression files.
+Click **Random equation** in the browser demo to generate a new image and see the formula behind it. Adjust the spacing, edit the expression or use **History** to revisit a favorite. The demo runs in JavaScript. The Java desktop app also supports image inputs and expression files.
 
 <p align="center">
   <img src="docs/images/rings.png" width="32%" alt="Concentric amber and blue rings that tighten toward the edges">

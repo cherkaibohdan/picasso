@@ -44,6 +44,11 @@ main { display:grid;grid-template-columns:var(--art) minmax(0,1fr);gap:clamp(34p
 h2 { font-size:21px;letter-spacing:-.65px;font-weight:600 }
 .link { color:#c2c0cc;font-size:13px;min-height:32px;gap:7px }
 .link svg { width:16px;height:16px }
+#shuffle { margin-right:auto;width:36px;min-height:36px }
+#shuffle:hover { background:#27272e }
+#generate { min-height:38px;padding:0 13px;font-size:14px;color:#d5c6ff;background:#282335;border:1px solid #514367 }
+#generate:hover { background:#392e4d;border-color:#a692d1 }
+#generate svg { transform:rotate(-12deg) }
 #presets { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:17px 0 23px }
 .preset { display:flex;flex-direction:column;gap:10px;font-size:13px;font-weight:450;color:var(--muted) }
 .preset canvas { display:block;width:100%;aspect-ratio:1.08;object-fit:cover;height:auto;border-radius:9px;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s }
@@ -116,6 +121,7 @@ dialog pre { margin-top:12px;background:#0e0e11;border-radius:8px;padding:12px;w
   .source { padding:10px }
 }
 @media(max-width:550px) {
+  #generate { min-height:42px;padding:0 10px;font-size:13px;gap:6px }
   .source span { display:none }
   .bar button,.select { padding:0 12px;font-size:13px }
   #presets { gap:11px }

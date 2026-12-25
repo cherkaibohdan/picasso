@@ -1,14 +1,15 @@
 import { parse, render } from './engine.js';
 import { presets } from './presets.js';
+import { generateEquation } from './generator.js';
 
 const $ = id => document.getElementById(id);
 const art = $('art'), code = $('code'), slider = $('amount');
 const editorPaint = $('paint');
 const initialView = () => ({x:0, y:0, zoom:1});
-let view = initialView(), bindings = new Map(), root, selected;
+let view = initialView(), bindings = new Map(), root, selected, previousShape;
 let worker, timer, busyTimer;
 const saved = new Map();
-let recent = [];
+const recent = new Map();
 const resolution = 1024;
 const touch = matchMedia('(pointer: coarse)').matches;
 if (touch) $('hint').textContent = 'Tap the image to zoom in';
@@ -83,21 +84,30 @@ $('in').onclick = () => zoom(2);
 $('out').onclick = () => zoom(0.5);
 $('reset').onclick = () => zoom(1/view.zoom);
 
+function rememberFormula() {
+  const source = code.value.trim();
+  recent.delete(source);
+  recent.set(source, {preset:selected, amount:slider.valueAsNumber});
+  if (recent.size > 20) recent.delete(recent.keys().next().value);
+}
+
 function updateHistory() {
   const menu = $('history');
   menu.length = 1;
-  function addGroup(label, items) {
+  function addGroup(label, items, showControls=false) {
     if (!items.length) return;
     const group = document.createElement('optgroup');
     group.label = label;
     for (const text of items) {
-      const short = text.replaceAll('\n','  ·  ');
+      const control = showControls && recent.get(text);
+      const prefix = control?.preset ? control.preset.name + ' ' + control.amount + ' · ' : '';
+      const short = prefix + text.replaceAll('\n','  ·  ');
       group.append(new Option(short.length > 52 ? short.slice(0,49)+'…' : short, text));
     }
     menu.add(group);
   }
   addGroup('Assignments', [...saved.values()].reverse());
-  addGroup('Recent expressions', recent);
+  addGroup('Recent expressions', [...recent.keys()].reverse(), true);
   menu.selectedIndex = 0;
 }
 
@@ -108,7 +118,7 @@ function run(remember=true) {
     root = result.root;
     bindings = result.bindings;
     for (const [key,line] of result.assigned) saved.set(key,line);
-    if (remember) recent = [source,...recent.filter(s=>s!==source)].slice(0,20);
+    if (remember) rememberFormula();
     updateHistory();
     $('feedback').textContent = '';
     refresh();
@@ -140,37 +150,37 @@ function setCode(text) {
   code.scrollTop = 0;
   highlight();
 }
-function selectPreset(index) {
-  selected = index;
-  $('adjust').hidden = index < 0;
+function selectPreset(preset) {
+  selected = preset;
+  $('adjust').hidden = !preset;
   for (const [i,btn] of [...$('presets').children].entries()) {
-    btn.setAttribute('aria-pressed',String(i === index));
+    btn.setAttribute('aria-pressed',String(presets[i] === preset));
   }
 }
 function adjust(remember) {
-  const preset = presets[selected];
+  const preset = selected;
   const n = slider.valueAsNumber;
   slider.style.setProperty('--fill', ((n-preset.min)/(preset.max-preset.min)*100)+'%');
   $('value').textContent = String(n);
   setCode(preset.formula(n));
   run(remember);
 }
-function choose(index,n=presets[index].initial) {
+function choose(preset,n=preset.initial) {
   view = initialView();
-  selectPreset(index);
-  const {label,min,max,step} = presets[index];
+  if (preset.shape) previousShape = preset.shape;
+  selectPreset(preset);
+  const {label,min,max,step} = preset;
   $('parameter').textContent = label;
   Object.assign(slider,{min,max,step,value:n});
   adjust(true);
 }
 slider.oninput = () => adjust(false);
 slider.onchange = () => {
-  const source = code.value.trim();
-  recent = [source,...recent.filter(s=>s!==source)].slice(0,20);
+  rememberFormula();
   updateHistory();
 };
 code.oninput = () => {
-  selectPreset(-1);
+  selectPreset(null);
   highlight();
   $('feedback').textContent = '';
 };
@@ -184,37 +194,40 @@ $('run').onclick = () => run();
 $('history').onchange = e => {
   const formula = e.target.value;
   if (!formula) return;
+  const entry = recent.get(formula);
+  if (entry?.preset) return choose(entry.preset,entry.amount);
   view = initialView();
-  selectPreset(-1);
+  selectPreset(null);
   setCode(formula);
   run();
 };
 $('shuffle').onclick = () => {
-  let index;
-  do { index = Math.floor(Math.random()*presets.length); } while(index === selected);
-  const {min,max} = presets[index];
-  choose(index, min + (max-min)*(0.08+0.76*Math.random()));
+  const alternatives = presets.filter(p => p !== selected);
+  const preset = alternatives[Math.floor(Math.random()*alternatives.length)];
+  const {min,max} = preset;
+  choose(preset, min + (max-min)*(0.08+0.76*Math.random()));
 };
+$('generate').onclick = () => choose(generateEquation(previousShape));
 $('guide').onclick = () => $('help').showModal();
 $('save').onclick = () => {
   art.toBlob(blob => {
     if (!blob) { $('feedback').textContent='Could not export the image. Try rendering again.'; return; }
     const a = document.createElement('a');
-    a.download = 'picasso-' + (presets[selected]?.name.toLowerCase() || 'custom') + '.png';
+    a.download = 'picasso-' + (selected?.name.toLowerCase() || 'custom') + '.png';
     a.href = URL.createObjectURL(blob);
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href),10000);
   },'image/png');
 };
 
-presets.forEach((preset,i) => {
+presets.forEach(preset => {
   const button = document.createElement('button');
   button.className = 'preset';
   const swatch = document.createElement('canvas');
   swatch.setAttribute('aria-hidden','true');
   draw(swatch,render(parse(preset.formula(preset.initial)).root,144),144);
   button.append(swatch,preset.name);
-  button.onclick = () => choose(i);
+  button.onclick = () => choose(preset);
   $('presets').append(button);
 });
-choose(0);
+choose(presets[0]);
