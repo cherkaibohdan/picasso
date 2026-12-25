@@ -1,101 +1,66 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/n4JhxjZ1)
-# Authors: 
-Bohdan Cherkai, Leon Hoang, Philip Kwan, Simon Lopez-Trujillo, Rihards Paradnieks  
-
 # Picasso
 
-An application that allows the user to create expressions that
-evaluate to colors and then eventually to images.
+Picasso is a Java desktop app that turns mathematical expressions into images. Write a formula for the color at `(x, y)`, then zoom into the result to explore it at a finer scale.
 
-The given code base is a good start, but it is sparsely documented
-(document each method/part after you understand what it's doing), and,
-as your application grows, you may need to refactor.
+<p align="center">
+  <img src="docs/images/rings.png" width="32%" alt="Concentric amber and blue rings that tighten toward the edges">
+  <img src="docs/images/mandelbrot.png" width="32%" alt="Black Mandelbrot set surrounded by bands of red, cream and pink">
+  <img src="docs/images/perlin.png" width="32%" alt="Interlocking ribbons of color generated with Perlin noise">
+</p>
 
-See the specification for Picasso on the course web site.
+*From left to right, Picasso rendered these images at 512 × 512 pixels using the expressions below.*
 
-## Extension 1: Move through history using up and down arrow keys
+## Run locally
 
-Allow users to use the up and down arrows to move through the history of expressions.
+Use a desktop JDK with Swing. Tested with **JDK 21** on macOS. The application has no external runtime dependencies.
 
+```sh
+git clone https://github.com/cherkaibohdan/picasso.git
+cd picasso
+mkdir -p bin
+find src/picasso -name '*.java' > bin/sources.txt
+javac -encoding UTF-8 -d bin @bin/sources.txt
+java -cp bin picasso.Main
+```
 
-## Extension 2: Allow users to generate images based on selected set of string
+In an IDE, mark `src` as the source folder and run [`picasso.Main`](src/picasso/Main.java). Keep the working directory at the repository root so Picasso can load its [function and operator definitions](conf/).
 
- This extension lets the user type a short keyword rather than writing a full Picasso expression.
-   These keywords below will produce the following outputs:
-   <ul>
-       <li><strong>rings</strong>: creates a ripple pattern that is circular</li>
-       <li><strong>checker</strong>:  makes a blocky checkerboard</li>
-       <li><strong>waves</strong>: draws horizontal and vertical waves</li>
-   </ul>
-   
-## Extension 3: Mandelbrot set generation
+## Recreate the gallery
 
-Added a new built-in function to the Picasso language:
+Enter each expression in the text field and press **Enter** or click **Evaluate**. For the rings, evaluate the two lines separately in the same session.
 
-- Use expression `mandelbrot()` to call the standard Mandelbrot set with default iteration count - 1000.
-- Use expression `mandelbrot(number)`, where number is used as maximum iteration count.
-	- The argument number must be a number literal (not an expression or variable; it can be a 
-	double, but is rounded and cast to an int, e.g., `mandelbrot(80.2)` rounded to 80 iterations. 
-- If the argument is not a number literal, e.g. an expression like `mandelbrot(x)`, will result in a ParseException: Extra operands without operators or functions.
-- Can use `mandelbrot()` and use it to create different expressions, e.g. `x^mandelbrot()` or `perlinColor(x, mandelbrot(20)*y)`.
+| Image | Expression |
+| --- | --- |
+| Rings | `r = x*x + y*y`<br>`cos(r/0.04 + [0,1,0])*[1,0.6,-1]` |
+| Mandelbrot set | `mandelbrot(80)` |
+| Perlin noise | `sin(perlinColor(x/0.5,y/0.5)/0.16)` |
 
-**Example using default** `mandelbrot()`:
+Try changing `0.04` to `0.02` in the rings expression. The bands get closer together. The three values in each bracket control the red, green and blue channels independently.
 
-![Mandelbrot](/images/mandelbrot1000.jpg)
+- **Explore a fractal.** Left-click near the boundary of the Mandelbrot set to zoom in. Right-click to zoom out. **Reset Zoom** restores the original view. Try `mandelbrot()` for the default 1,000 iterations and compare it with [a deep zoom](images/mandelbrot1000_1638400zoom.jpg).
+- **Reuse an expression.** Press ↑ or ↓ to browse history, or choose a named assignment from the dropdown to edit it. The names `x` and `y` are reserved for coordinates.
+- **Explore the examples.** Type `rings`, `checker` or `waves` for a preset. Use **Open** to load an [example file](expressions/) and **Save** to export the rendered image.
 
-## Extension 4: Zoom with Mouse
+## How the interpreter works
 
-To better explore fractals, we have added a new functionality that allows the user to zoom-in, zoom-out.
+1. [`ExpressionTreeGenerator`](src/picasso/parser/ExpressionTreeGenerator.java) tokenizes the input and converts infix notation to postfix so operators follow the correct precedence.
+2. [`SemanticAnalyzer`](src/picasso/parser/SemanticAnalyzer.java) builds an expression tree from the token stack. An assignment stores the tree under a name, so `r` in the first example still evaluates to a different squared distance at each point.
+3. [`Evaluator`](src/picasso/view/commands/Evaluator.java) maps each pixel to a coordinate in the current view and evaluates the tree to obtain its RGB color. Zooming changes the coordinate range and recomputes every pixel, revealing new detail along a fractal boundary.
 
-- **Left mouse click:** zoom in around the clicked point.
-	- Each click halves the width and height around the point by, esentially scaling the domain down by a factor of 2. Re-evaluates the expression in the new domain;
-	- The user cannot zoom in beyond a 0.0001 x 0.0001 in domain size (e.g. very, very small window);
-	- The maximum zoom level is: **1,638,400%**.
-- **Right mouse click:** zoom out around the clicked point.
-	- Each click doubles the width and height around the point, scaling the domain up by a factor of 2. Re-evaluates the expression in the new domain;
-	- The user cannot zoom out past the original domain [-1,1]x[-1,1].
-- **Reset Zoom button:** restores the domain back to the original domain [-1,1]x[-1,1], and re-evaluates the expression at the original domain.
+## My contributions
 
-At each zoom action, the evaluator uses the current expression in the expression Text Box and evaluates it over the new domain window. **If there is no expression in the text box, ParseException thrown!!!**
+I’m **Bohdan Cherkai**, one of the five developers on this project. I worked on the language and its integration with the Swing interface.
 
-**Example at 1,638,400%** for a default `mandelbrot()`:
+- Implemented [assignment parsing](src/picasso/parser/AssignmentAnalyzer.java) and extended [identifier lookup](src/picasso/parser/IdentifierAnalyzer.java) to support reusable expressions while protecting the coordinate names.
+- Built the [assignment dropdown](src/picasso/view/Frame.java) so users can recall a definition and replace it by assigning a new expression to the same name.
+- Implemented [division](src/picasso/parser/language/expressions/Division.java) and [tangent](src/picasso/parser/language/expressions/Tan.java) for RGB values and wrote tests for [assignments](src/tests/AssignmentAnalyzerTests.java), [addition](src/tests/AdditionTests.java) and [tangent](src/tests/TanTests.java).
 
-![MandelbrotZoomed](/images/mandelbrot1000_1638400zoom.jpg)
+## Tests
 
+The [test suite](src/tests/) contains **200 tests**. To run it in an IDE, add JUnit Jupiter 5 and JUnit 4 to the test classpath, then run the `tests` package with JUnit 5 from the repository root. [`RandomTests`](src/tests/RandomTests.java) uses a JUnit 4 assertion.
 
-## Extension 5: Status Bar at the bottom of the window
+## Team and origins
 
-At the bottom of the window, there is a status bar so that the user knows what they are looking at.
+**Bohdan Cherkai, Leon Hoang, Philip Kwan, Simon Lopez-Trujillo and Rihards Paradnieks** developed Picasso for CSCI 209, Software Development, at Washington and Lee University in Fall 2025.
 
-The status bar displays:
-- Zoom: XXX%
-- x = x.xxx
-- y = y.yyy
-- Domain: [xmin, xmax] x [ymin, ymax]
-	
-The **x** and **y** represent the current mouse position in the domain. It updates dynamically as you move the cursor inside the window.
-
-This was implemented to help the user orient in the window:
-- If the image looks weird and not as expected, look at the domain you are working in; it might be that you have zoomed in.
-- You can always see exactly where you are.
-- To go back to original domain, click `Reset Zoom` button. Refer back to Extension 4.
-
-## Extension 6: AssignmentsLibrary Dropdown
-Added a button allowing the user to select an expression from the Assignment library.
-The library is updated every time the user evaluates an assignment
-    
-## Running Picasso
-
-To run Picasso, run `picasso.Main`
-
-## Project Organization
-
-`src` - the source code for the project
-
-`conf` - the configuration files for the project
-
-`images` - contains some sample images generated from Picasso. Some of the expressions for these images can be found in the `expressions` directory.
-
-## Code Base History
-
-This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
+The team extended course starter code provided by Professor Sara Sprenkle. The project originated at Duke University and includes work by Robert C. Duvall.
